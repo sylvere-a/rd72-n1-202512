@@ -1,0 +1,104 @@
+{
+	"days": [
+		{
+			"name": "Samedi",
+			"games": [
+				{
+					"status": "pending",
+					"time": "10",
+					"team_a": 0,
+					"team_b": 1,
+					"score_a": -1,
+					"score_b": -1
+				},
+				{
+					"status": "pending",
+					"time": "12",
+					"team_a": 2,
+					"team_b": 3,
+					"score_a": -1,
+					"score_b": -1
+				},
+				{
+					"status": "pending",
+					"time": "14",
+					"team_a": 1,
+					"team_b": 4,
+					"score_a": -1,
+					"score_b": -1
+				},
+				{
+					"status": "pending",
+					"time": "16",
+					"team_a": 0,
+					"team_b": 3,
+					"score_a": -1,
+					"score_b": -1
+				},
+				{
+					"status": "pending",
+					"time": "18",
+					"team_a": 2,
+					"team_b": 5,
+					"score_a": -1,
+					"score_b": -1
+				}
+			]
+		},
+		{
+			"name": "Dimanche",
+			"games": [
+				{
+					"status": "pending",
+					"time": "10",
+					"team_a": 4,
+					"team_b": 3,
+					"score_a": -1,
+					"score_b": -1
+				},
+				{
+					"status": "pending",
+					"time": "12",
+					"team_a": 0,
+					"team_b": 2,
+					"score_a": -1,
+					"score_b": -1
+				},
+				{
+					"status": "pending",
+					"time": "14",
+					"team_a": 1,
+					"team_b": 5,
+					"score_a": -1,
+					"score_b": -1
+				}
+			]
+		}
+	],
+	"teams": [
+		{
+			"name": "Glorious Bâtard·es",
+			"city": "Lomme"
+		},
+		{
+			"name": "Nasty Pêcher·esses",
+			"city": "Montreuil"
+		},
+		{
+			"name": "Switchblade Roller Grrrls",
+			"city": "Lille"
+		},
+		{
+			"name": "Sirènes Hurlantes",
+			"city": "Dunkerque"
+		},
+		{
+			"name": "Reaper's Crew",
+			"city": "Remiremont"
+		},
+		{
+			"name": "Missfeet",
+			"city": "Le Mans"
+		}
+	]
+}
