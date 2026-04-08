@@ -1,24 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-	--drop-shadow-cyan: 0 0 5px black;
 	--color-magenta: #ff00ff;
 	--color-cyan: #00ffff;
 	--color-win: var(--color-yellow-300);
-	--font-sans: "Big Shoulders", sans-serif;
+	--color-aqua: #d0e6d7;
+	--color-blue: #292e54;
+	--color-yellow: #ffdd58;
+
+	--font-sans: "Squada One", sans-serif;
 
 	@keyframes pulse {
 		50% {
 			opacity: 1;
-			color: rgb(246, 51, 154);
+			color: var(--color-yellow);
 		}
 	}
 }
 
-@layer utilities {
-	.chroma {
-		filter: drop-shadow(-2px -4px 0px rgba(0, 255, 255, 0.65))
-			drop-shadow(2px 4px 0px rgba(255, 0, 255, 0.65))
-			drop-shadow(0px 0px 8px rgba(0, 0, 0, 1));
-	}
-}
+@layer utilities {}

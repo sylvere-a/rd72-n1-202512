@@ -15,28 +15,15 @@ onMounted(() => {
 
 <template>
 	<div class="relative flex flex-row items-center gap-1">
-		<div
-			class="relative"
-			:class="{ 'order-last -scale-x-100': right }"
-		>
-			<SparklesIcon
-				v-if="win"
-				class="size-12 text-win animate-ping"
-			></SparklesIcon>
-			<SparklesIcon
-				v-if="win"
-				class="size-12 text-win absolute top-1/2 left-1/2 -translate-1/2"
-			></SparklesIcon>
+		<div class="relative" :class="{ 'order-last -scale-x-100': right }">
+			<SparklesIcon v-if="win" class="size-10 text-yellow animate-ping"></SparklesIcon>
+			<SparklesIcon v-if="win" class="size-10 text-yellow absolute top-1/2 left-1/2 -translate-1/2">
+			</SparklesIcon>
 		</div>
-
-		<p
-			class="flex flex-col"
-			:class="{ 'items-end': right }"
-		>
-			<span class="text-[1.25em] font-normal">{{ team?.name }}</span>
-			<span class="text-[0.9em] font-extralight uppercase">{{ team?.city }}</span>
+		<p class="flex flex-col leading-none" :class="{ 'items-end': right }">
+			<span class="text-[1.25em] font-normal whitespace-nowrap">{{ team?.name }}</span>
+			<span class="text-[0.9em] font-extralight uppercase text-aqua whitespace-nowrap">{{ team?.city }}</span>
 		</p>
-
 	</div>
 </template>
 
