@@ -1,16 +1,11 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { computed } from 'vue'
 import { SparklesIcon } from '@heroicons/vue/24/solid'
-import type { TeamData } from '../../types';
-import { store } from '../../store';
+import { appDataStore } from '../../stores/appData';
 
-const props = defineProps<{ team: number, win?: boolean, right?: boolean }>()
+const props = defineProps<{ team: number, win?: boolean, right?: boolean, mode: 'program' | 'overlay', is_active: boolean }>()
 
-const team = ref<TeamData>()
-
-onMounted(() => {
-	team.value = store.data?.teams[props.team]
-})
+const teamData = computed(() => appDataStore.data?.teams[props.team])
 </script>
 
 <template>
@@ -21,8 +16,12 @@ onMounted(() => {
 			</SparklesIcon>
 		</div>
 		<p class="flex flex-col leading-none" :class="{ 'items-end': right }">
-			<span class="text-[1.25em] font-normal whitespace-nowrap">{{ team?.name }}</span>
-			<span class="text-[0.9em] font-extralight uppercase text-aqua whitespace-nowrap">{{ team?.city }}</span>
+			<span class="text-[1.25em] font-normal text-white whitespace-nowrap"
+				:class="{ '!text-black': mode == 'overlay', 'animate-pulse': is_active && mode == 'program' }">{{
+					teamData?.name }}</span>
+			<span class="text-[0.9em] font-extralight uppercase text-aqua whitespace-nowrap"
+				:class="{ '!text-black/75': mode == 'overlay', 'animate-pulse': is_active && mode == 'program' }">{{
+					teamData?.city }}</span>
 		</p>
 	</div>
 </template>

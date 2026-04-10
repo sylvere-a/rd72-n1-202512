@@ -21,3 +21,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+wsproxy/.cookies
+wsproxy/state.json

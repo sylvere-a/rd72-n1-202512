@@ -5,4 +5,14 @@ import tailwindcss from "@tailwindcss/vite";
 // https://vite.dev/config/
 export default defineConfig({
 	plugins: [vue(), tailwindcss()],
+	server: {
+		proxy: {
+			"/WS/": {
+				target: "ws://localhost:8001",
+				ws: true,
+				changeOrigin: true,
+				rewriteWsOrigin: true,
+			},
+		},
+	},
 });

@@ -1,19 +1,17 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
-import { store } from './store.ts'
+import { loadAppData } from './stores/appData'
+import { useScoreboardStore } from './stores/scoreboard'
 import Program from './components/Program.vue'
 import Overlay from './components/Overlay.vue'
 
 const routes = {
   "/": Program,
-  "overlay": Overlay
+  "overlay": Overlay,
 }
 
 const currentPath = ref<string>(window.location.hash)
-
-const refreshData = async () => {
-  store.data = await fetch(`games.json`).then((value) => value.json())
-}
+const scoreboardStore = useScoreboardStore()
 
 const currentView = computed(() => {
   const key = (currentPath.value.slice(1) || "/") as keyof typeof routes
@@ -21,7 +19,8 @@ const currentView = computed(() => {
 })
 
 onMounted(() => {
-  refreshData()
+  loadAppData()
+  scoreboardStore.connect()
 })
 
 window.addEventListener('hashchange', () => {

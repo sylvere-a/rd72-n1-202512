@@ -20,18 +20,19 @@ const activate = () => {
 </script>
 
 <template>
-	<div @click="activate" class="flex flex-row gap-4 items-center w-full py-2 text-2xl cursor-pointer">
+	<div @click="activate" class="flex flex-col items-center w-full py-1 text-2xl cursor-pointer">
 		<Time v-if="mode == 'program'" :game="game" :is_active="is_active"></Time>
 		<div class="grow relative flex flex-row" :class="{ 'animate-pulse': is_active }">
-			<div class="w-1/2 flex flex-row gap-2 items-center justify-end pr-4">
-				<Team :team="game.team_a" :win="team_a_won" :right="true"></Team>
+			<div class="w-1/2 flex flex-row gap-2 items-center justify-end pr-4" :class="{ 'pr-6': !has_score }">
+				<Team :team="game.team_a" :win="team_a_won" :right="true" :mode="mode" :is_active="is_active"></Team>
 				<Score v-if="has_score && mode == 'program'" :score="game.score_a" :win="team_a_won"></Score>
 			</div>
-			<div class="absolute top-1/2 left-1/2 -translate-1/2 uppercase font-semibold text-[0.8em] text-aqua">vs
+			<div class="absolute top-1/2 left-1/2 -translate-1/2 uppercase font-semibold text-[0.8em] text-aqua"
+				:class="{ 'text-black/50': mode == 'overlay' }">vs
 			</div>
-			<div class="w-1/2 flex flex-row gap-2 items-center pl-4">
+			<div class="w-1/2 flex flex-row gap-2 items-center pl-4" :class="{ 'pl-6': !has_score }">
 				<Score v-if="has_score && mode == 'program'" :score="game.score_b" :win="team_b_won"></Score>
-				<Team :team="game.team_b" :win="team_b_won"></Team>
+				<Team :team="game.team_b" :win="team_b_won" :mode="mode" :is_active="is_active"></Team>
 			</div>
 		</div>
 	</div>
