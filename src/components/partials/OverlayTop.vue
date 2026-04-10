@@ -1,8 +1,10 @@
 <template>
 	<div class="w-full flex justify-between">
 		<div class="flex flex-col">
-			<p>{{ gameState.team1Name }} / {{ gameState.team1Score }} / {{ gameState.team1JamScore }}</p>
-			<p>{{ gameState.team2Name }} / {{ gameState.team2Score }} / {{ gameState.team2JamScore }}</p>
+			<OverlayTeamLine :teamName="gameState.team1Name" :teamScore="gameState.team1Score"
+				:teamJamScore="gameState.team1JamScore ?? 0" />
+			<OverlayTeamLine :teamName="gameState.team2Name" :teamScore="gameState.team2Score"
+				:teamJamScore="gameState.team2JamScore ?? 0" />
 		</div>
 		<div class="flex flex-col">
 			<p>P{{ gameState.currentPeriodNumber }} {{ formattedClockTime }}</p>
@@ -15,6 +17,7 @@
 import { useScoreboardStore } from '../../stores/scoreboard'
 import { storeToRefs } from 'pinia'
 import { useFormattedDurationClock } from '../../composables/useFormattedDurationClock'
+import OverlayTeamLine from './OverlayTeamLine.vue'
 
 const scoreboardStore = useScoreboardStore()
 const { gameState } = storeToRefs(scoreboardStore)

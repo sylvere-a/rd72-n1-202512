@@ -63,15 +63,15 @@ export const useScoreboardStore = defineStore('scoreboard', () => {
   })
 
   function applyStateUpdate(state: Record<string, unknown>) {
-    const team1Name = pickLatest<string>(state, /(?:CurrentGame|Game\([^)]*\))\.Team\(1\)\.Name$/)
-    const team2Name = pickLatest<string>(state, /(?:CurrentGame|Game\([^)]*\))\.Team\(2\)\.Name$/)
-    const team1Score = pickLatest<number>(state, /(?:CurrentGame|Game\([^)]*\))\.Team\(1\)\.Score$/)
-    const team2Score = pickLatest<number>(state, /(?:CurrentGame|Game\([^)]*\))\.Team\(2\)\.Score$/)
-    const team1JamScore = pickLatest<number>(state, /(?:CurrentGame|Game\([^)]*\))\.Team\(1\)\.JamScore$/)
-    const team2JamScore = pickLatest<number>(state, /(?:CurrentGame|Game\([^)]*\))\.Team\(2\)\.JamScore$/)
-    const period = pickLatest<number>(state, /(?:CurrentGame|Game\([^)]*\))\.Clock\(Period\)\.Number$/)
-    const clockMs = pickLatest<number>(state, /(?:CurrentGame|Game\([^)]*\))\.Clock\(Period\)\.Time$/)
-    const currentJamTime = pickLatest<number>(state, /(?:CurrentGame|Game\([^)]*\))\.Clock\(Jam\)\.Time$/)
+    const team1Name = pickLatest<string>(state, /CurrentGame\.Team\(1\)\.Name$/)
+    const team2Name = pickLatest<string>(state, /CurrentGame\.Team\(2\)\.Name$/)
+    const team1Score = pickLatest<number>(state, /CurrentGame\.Team\(1\)\.Score$/)
+    const team2Score = pickLatest<number>(state, /CurrentGame\.Team\(2\)\.Score$/)
+    const team1JamScore = pickLatest<number>(state, /CurrentGame\.Team\(1\)\.JamScore$/)
+    const team2JamScore = pickLatest<number>(state, /CurrentGame\.Team\(2\)\.JamScore$/)
+    const period = pickLatest<number>(state, /CurrentGame\.Clock\(Period\)\.Number$/)
+    const clockMs = pickLatest<number>(state, /CurrentGame\.Clock\(Period\)\.Time$/)
+    const currentJamTime = pickLatest<number>(state, /CurrentGame\.Clock\(Jam\)\.Time$/)
     const intermissionTime = pickLatest<number>(state, /(?:CurrentGame)\.Clock\(Intermission\)\.Time$/)
     const intermissionRunning = pickLatest<boolean>(state, /(?:CurrentGame)\.Clock\(Intermission\)\.Running$/)
     const gamePhase = pickLatest<'Prepared' | 'Running' | 'Finished'>(state, /(?:CurrentGame)\.State$/)
@@ -118,12 +118,6 @@ export const useScoreboardStore = defineStore('scoreboard', () => {
             'ScoreBoard.CurrentGame.Clock(Period).Number',
             'ScoreBoard.CurrentGame.Clock(Period).Time',
             'ScoreBoard.CurrentGame.Clock(Jam).Time',
-            'ScoreBoard.Game(*).Team(*).Name',
-            'ScoreBoard.Game(*).Team(*).Score',
-            'ScoreBoard.Game(*).Team(*).JamScore',
-            'ScoreBoard.Game(*).Clock(Period).Number',
-            'ScoreBoard.Game(*).Clock(Period).Time',
-            'ScoreBoard.Game(*).Clock(Jam).Time',
             'ScoreBoard.CurrentGame.Clock(Intermission).Time',
             'ScoreBoard.CurrentGame.Clock(Intermission).Running',
             'ScoreBoard.CurrentGame.State',
