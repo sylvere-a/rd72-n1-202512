@@ -3,7 +3,6 @@ import { computed, onMounted } from 'vue'
 import { appDataStore, loadAppData } from '../stores/appData'
 import Game from './partials/Game.vue'
 import Intermission from './partials/Intermission.vue'
-import OverlayTop from './partials/OverlayTop.vue'
 
 const activeGame = computed(() =>
 	appDataStore.data?.days.flatMap((day) => day.games).find((game) => game.status === 'active')
@@ -15,8 +14,7 @@ onMounted(() => {
 </script>
 
 <template>
-	<div class="w-full h-full p-8 flex flex-col justify-between">
-		<OverlayTop />
+	<div class="w-full h-full p-8 flex flex-col justify-end">
 		<div class="w-full grid grid-cols-4 items-end" @click="loadAppData">
 			<div class="flex flex-col uppercase text-4xl text-yellow font-bold leading-[0.75em] col-span-1 w-content">
 				<span>Roller Derby</span>
