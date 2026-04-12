@@ -4,52 +4,52 @@
 			"name": "Samedi",
 			"games": [
 				{
-					"status": "pending",
+					"status": "done",
 					"time": "09",
 					"team_a": 0,
 					"team_b": 1,
-					"score_a": -1,
-					"score_b": -1
+					"score_a": 177,
+					"score_b": 123
 				},
 				{
-					"status": "pending",
+					"status": "done",
 					"time": "11",
 					"team_a": 2,
 					"team_b": 3,
-					"score_a": -1,
-					"score_b": -1
+					"score_a": 170,
+					"score_b": 212
 				},
 				{
-					"status": "pending",
+					"status": "done",
 					"time": "13",
 					"team_a": 4,
 					"team_b": 5,
-					"score_a": -1,
-					"score_b": -1
+					"score_a": 130,
+					"score_b": 163
 				},
 				{
-					"status": "pending",
+					"status": "done",
 					"time": "15",
 					"team_a": 6,
 					"team_b": 7,
-					"score_a": -1,
-					"score_b": -1
+					"score_a": 163,
+					"score_b": 46
 				},
 				{
-					"status": "pending",
+					"status": "done",
 					"time": "17",
 					"team_a": 8,
 					"team_b": 9,
-					"score_a": -1,
-					"score_b": -1
+					"score_a": 162,
+					"score_b": 98
 				},
 				{
-					"status": "pending",
+					"status": "done",
 					"time": "19",
 					"team_a": 5,
 					"team_b": 3,
-					"score_a": -1,
-					"score_b": -1
+					"score_a": 160,
+					"score_b": 83
 				}
 			]
 		},
@@ -57,36 +57,36 @@
 			"name": "Dimanche",
 			"games": [
 				{
-					"status": "pending",
+					"status": "done",
 					"time": "09",
 					"team_a": 2,
 					"team_b": 4,
-					"score_a": -1,
-					"score_b": -1
+					"score_a": 159,
+					"score_b": 175
 				},
 				{
-					"status": "pending",
+					"status": "done",
 					"time": "11",
 					"team_a": 8,
 					"team_b": 0,
-					"score_a": -1,
-					"score_b": -1
+					"score_a": 115,
+					"score_b": 233
 				},
 				{
-					"status": "pending",
+					"status": "done",
 					"time": "13",
 					"team_a": 6,
 					"team_b": 9,
-					"score_a": -1,
-					"score_b": -1
+					"score_a": 246,
+					"score_b": 82
 				},
 				{
-					"status": "pending",
+					"status": "done",
 					"time": "15",
 					"team_a": 7,
 					"team_b": 1,
-					"score_a": -1,
-					"score_b": -1
+					"score_a": 115,
+					"score_b": 167
 				}
 			]
 		}
