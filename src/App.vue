@@ -4,10 +4,12 @@ import { loadAppData } from './stores/appData'
 import { useScoreboardStore } from './stores/scoreboard'
 import Program from './components/Program.vue'
 import Overlay from './components/Overlay.vue'
+import VideoTitle from './components/VideoTitle.vue'
 
 const routes = {
   "/": Program,
   "overlay": Overlay,
+  "video": VideoTitle,
 }
 
 const currentPath = ref<string>(window.location.hash)
