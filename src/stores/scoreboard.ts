@@ -30,6 +30,7 @@ function pickLatest<T>(state: Record<string, unknown>, matcher: RegExp): T | nul
 export const useScoreboardStore = defineStore('scoreboard', () => {
   const websocketPath = ref('/WS/')
   const isConnected = ref(false)
+  const scoresReceived = ref(false)
 
   const gameState = ref<GameState>({
     team1Name: 'Team 1',
@@ -82,6 +83,7 @@ export const useScoreboardStore = defineStore('scoreboard', () => {
     if (typeof team2Name === 'string') gameState.value.team2Name = team2Name
     if (typeof team1Score === 'number') gameState.value.team1Score = team1Score
     if (typeof team2Score === 'number') gameState.value.team2Score = team2Score
+    if (typeof team1Score === 'number' && typeof team2Score === 'number') scoresReceived.value = true
     if (typeof team1JamScore === 'number') gameState.value.team1JamScore = team1JamScore
     if (typeof team2JamScore === 'number') gameState.value.team2JamScore = team2JamScore
     if (typeof period === 'number') gameState.value.period = period
@@ -143,6 +145,9 @@ export const useScoreboardStore = defineStore('scoreboard', () => {
     return 'disconnected'
   })
 
+  /** False until CRG has sent its scores: until then, gameState only holds placeholders */
+  const hasScores = computed(() => status.value === 'connected' && scoresReceived.value)
+
   const intermissionLabel = computed(() => {
     if (gameState.value.intermissionRunning && gameState.value.gameState === 'Prepared') return 'Time to Derby'
     if (gameState.value.intermissionRunning && gameState.value.gameState === 'Running' && gameState.value.currentPeriodNumber === 1) return 'Half-Time'
@@ -164,6 +169,7 @@ export const useScoreboardStore = defineStore('scoreboard', () => {
   return {
     gameState,
     status,
+    hasScores,
     intermissionLabel,
     connect,
     disconnect

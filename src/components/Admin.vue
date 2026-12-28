@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
+import { storeToRefs } from 'pinia'
 import { useLocalStorage } from '@vueuse/core'
-import { Cog6ToothIcon, XMarkIcon } from '@heroicons/vue/24/solid'
-import { appDataStore, saveGame, saveState } from '../stores/appData'
+import { ArrowDownTrayIcon, ArrowsRightLeftIcon, Cog6ToothIcon, XMarkIcon } from '@heroicons/vue/24/solid'
+import { appDataStore, saveGame, saveState, type GameUpdate } from '../stores/appData'
+import { useScoreboardStore } from '../stores/scoreboard'
 import type { GameData } from '../types'
 import { vSelectOnFocus } from '../directives/selectOnFocus'
 import ScoreInput from './partials/ScoreInput.vue'
@@ -33,14 +35,30 @@ function saveCustom() {
 }
 
 // Changing the fields' key recreates them, which also drops any text left in them
-const clears = ref(0)
+const fieldsKey = ref(0)
 
-async function clearScores(day: number, game: number) {
-	await saveGame(day, game, { score_a: -1, score_b: -1 })
-	clears.value++
+async function replaceScores(day: number, game: number, update: GameUpdate) {
+	await saveGame(day, game, update)
+	fieldsKey.value++
 }
 
 const teamName = (index: number) => appDataStore.data?.teams[index]?.name ?? '?'
+
+const { gameState: crg, hasScores: crgHasScores } = storeToRefs(useScoreboardStore())
+
+// Games whose teams are in the opposite order in CRG, remembered on each device
+const swapped = useLocalStorage('admin-swapped-games', new Set<string>())
+
+function toggleSwap(key: string) {
+	if (!swapped.value.delete(key)) swapped.value.add(key)
+}
+
+function crgScores(key: string) {
+	const { team1Score, team2Score } = crg.value
+	return swapped.value.has(key)
+		? { score_a: team2Score, score_b: team1Score }
+		: { score_a: team1Score, score_b: team2Score }
+}
 
 async function run(action: Promise<void>) {
 	try {
@@ -86,23 +104,40 @@ async function run(action: Promise<void>) {
 							@click="run(saveGame(dayIndex, gameIndex, { status: status.value }))">{{ status.label }}</button>
 					</div>
 				</div>
-				<div class="grid grid-cols-[1fr_auto_1fr] items-end gap-3">
-					<div class="order-1 flex min-w-0 flex-col items-center justify-end gap-2 text-center sm:flex-row sm:gap-3">
-						<span>{{ teamName(game.team_a) }}</span>
-						<ScoreInput :key="clears" :score="game.score_a" :label="`Score ${teamName(game.team_a)}`"
-							@save="(score) => run(saveGame(dayIndex, gameIndex, { score_a: score }))" />
-					</div>
-					<div
-						class="order-3 flex min-w-0 flex-col items-center justify-end gap-2 text-center sm:flex-row-reverse sm:gap-3">
-						<span>{{ teamName(game.team_b) }}</span>
-						<ScoreInput :key="clears" :score="game.score_b" :label="`Score ${teamName(game.team_b)}`"
-							@save="(score) => run(saveGame(dayIndex, gameIndex, { score_b: score }))" />
-					</div>
+				<div class="grid grid-cols-[1fr_auto_1fr] items-center justify-items-center gap-x-3 gap-y-2 text-center">
+					<span>{{ teamName(game.team_a) }}</span>
+					<span class="col-start-3">{{ teamName(game.team_b) }}</span>
+
+					<template v-if="game.status === 'active'">
+						<span class="text-zinc-400 tabular-nums" title="CRG score">
+							{{ crgHasScores ? crgScores(`${dayIndex}-${gameIndex}`).score_a : '–' }}</span>
+						<div class="flex gap-2">
+							<button type="button" title="Swap CRG scores" aria-label="Swap CRG scores"
+								class="flex size-12 cursor-pointer items-center justify-center rounded border border-zinc-600 text-zinc-400"
+								@click="toggleSwap(`${dayIndex}-${gameIndex}`)">
+								<ArrowsRightLeftIcon class="size-6" />
+							</button>
+							<button type="button" title="Apply CRG scores" aria-label="Apply CRG scores" :disabled="!crgHasScores"
+								class="flex size-12 cursor-pointer items-center justify-center rounded border border-zinc-600 text-zinc-400 disabled:cursor-not-allowed disabled:opacity-40"
+								@click="run(replaceScores(dayIndex, gameIndex, crgScores(`${dayIndex}-${gameIndex}`)))">
+								<ArrowDownTrayIcon class="size-6" />
+							</button>
+						</div>
+						<span class="text-zinc-400 tabular-nums" title="CRG score">
+							{{ crgHasScores ? crgScores(`${dayIndex}-${gameIndex}`).score_b : '–' }}</span>
+					</template>
+
+					<ScoreInput :key="`a${fieldsKey}`" :score="game.score_a" :label="`Score ${teamName(game.team_a)}`"
+						@save="(score) => run(saveGame(dayIndex, gameIndex, { score_a: score }))" />
+					<ScoreInput :key="`b${fieldsKey}`" :score="game.score_b" :label="`Score ${teamName(game.team_b)}`"
+						class="col-start-3"
+						@save="(score) => run(saveGame(dayIndex, gameIndex, { score_b: score }))" />
 					<!-- Last in the DOM so that Tab goes straight from one score to the other -->
 					<button type="button" title="Clear scores"
 						:aria-label="`Clear scores ${teamName(game.team_a)} - ${teamName(game.team_b)}`"
-						class="order-2 flex size-12 cursor-pointer items-center justify-center rounded border border-zinc-600 text-zinc-400"
-						@click="run(clearScores(dayIndex, gameIndex))">
+						class="col-start-2 flex size-12 cursor-pointer items-center justify-center rounded border border-zinc-600 text-zinc-400"
+						:class="game.status === 'active' ? 'row-start-3' : 'row-start-2'"
+						@click="run(replaceScores(dayIndex, gameIndex, { score_a: -1, score_b: -1 }))">
 						<XMarkIcon class="size-6" />
 					</button>
 				</div>
