@@ -5,49 +5,25 @@
 			"games": [
 				{
 					"status": "pending",
-					"time": "09",
-					"team_a": 0,
-					"team_b": 1,
+					"time": "12:30",
+					"team_a": 1,
+					"team_b": 2,
 					"score_a": -1,
 					"score_b": -1
 				},
 				{
 					"status": "pending",
-					"time": "11",
-					"team_a": 2,
-					"team_b": 3,
+					"time": "15:00",
+					"team_a": 3,
+					"team_b": 0,
 					"score_a": -1,
 					"score_b": -1
 				},
 				{
 					"status": "pending",
-					"time": "13",
-					"team_a": 4,
-					"team_b": 5,
-					"score_a": -1,
-					"score_b": -1
-				},
-				{
-					"status": "pending",
-					"time": "15",
-					"team_a": 6,
-					"team_b": 7,
-					"score_a": -1,
-					"score_b": -1
-				},
-				{
-					"status": "pending",
-					"time": "17",
-					"team_a": 8,
-					"team_b": 9,
-					"score_a": -1,
-					"score_b": -1
-				},
-				{
-					"status": "pending",
-					"time": "19",
-					"team_a": 5,
-					"team_b": 3,
+					"time": "17:30",
+					"team_a": 3,
+					"team_b": 2,
 					"score_a": -1,
 					"score_b": -1
 				}
@@ -58,33 +34,25 @@
 			"games": [
 				{
 					"status": "pending",
-					"time": "09",
-					"team_a": 2,
-					"team_b": 4,
+					"time": "10:00",
+					"team_a": 3,
+					"team_b": 1,
 					"score_a": -1,
 					"score_b": -1
 				},
 				{
 					"status": "pending",
-					"time": "11",
-					"team_a": 8,
+					"time": "12:15",
+					"team_a": 1,
 					"team_b": 0,
 					"score_a": -1,
 					"score_b": -1
 				},
 				{
 					"status": "pending",
-					"time": "13",
-					"team_a": 6,
-					"team_b": 9,
-					"score_a": -1,
-					"score_b": -1
-				},
-				{
-					"status": "pending",
-					"time": "15",
-					"team_a": 7,
-					"team_b": 1,
+					"time": "14:30",
+					"team_a": 2,
+					"team_b": 0,
 					"score_a": -1,
 					"score_b": -1
 				}
@@ -93,44 +61,20 @@
 	],
 	"teams": [
 		{
-			"name": "Les P'tites Frappes",
-			"city": "Paris"
-		},
-		{
-			"name": "Les Murennes",
-			"city": "Rennes"
-		},
-		{
-			"name": "Les Abyssales",
-			"city": "Nantes"
-		},
-		{
-			"name": "Bag'Hard",
-			"city": "Quimper"
-		},
-		{
-			"name": "La Colère de Brest",
-			"city": "Brest"
-		},
-		{
-			"name": "Les Cherboobs",
-			"city": "Cherbourg"
-		},
-		{
-			"name": "Badass Roller Derby",
-			"city": "Villejuif"
-		},
-		{
-			"name": "Les Chicaneuses",
+			"name": "Missfeet",
 			"city": "Le Mans"
 		},
 		{
-			"name": "Glaz Storm",
-			"city": "Lorient"
+			"name": "Les V'Hermines",
+			"city": "Vannes"
 		},
 		{
-			"name": "Radicales Berniques",
-			"city": "Saint Nazaire"
+			"name": "La Barbaque",
+			"city": "Paris"
+		},
+		{
+			"name": "La Panthera",
+			"city": "Toulouse"
 		}
 	]
 }
