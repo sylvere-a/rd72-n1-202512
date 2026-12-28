@@ -26,5 +26,4 @@ wsproxy/.cookies
 wsproxy/state.json
 wsproxy/wsproxy-windows-amd64.exe
 
-V2.md
 public/state.json
