@@ -1,3 +1,9 @@
+export interface LiveState {
+	/** Key of a sentence in messages.json, or "custom" */
+	message: string;
+	custom: string;
+}
+
 export interface StoreData {
 	data: AppData | null;
 }

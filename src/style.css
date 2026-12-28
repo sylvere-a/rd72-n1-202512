@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Without this, saving a JSON file there reloads every open screen */
+@source not "../public";
 
 @theme {
 	--color-magenta: #ff00ff;

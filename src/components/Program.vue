@@ -3,6 +3,7 @@ import { onMounted } from 'vue'
 import Day from './partials/Day.vue'
 import { appDataStore, loadAppData } from '../stores/appData'
 import Intermission from './partials/Intermission.vue'
+import ContextMessage from './partials/ContextMessage.vue'
 
 onMounted(() => {
 	loadAppData()
@@ -16,6 +17,7 @@ onMounted(() => {
 				:class="{ 'order-1': index == 0, 'order-3': index == 1 }"></Day>
 			<div class="bg-yellow w-64 h-128 rounded-full order-2 opacity-0 cursor-pointer" @click="loadAppData"></div>
 		</div>
+		<ContextMessage />
 		<Intermission />
 	</div>
 </template>

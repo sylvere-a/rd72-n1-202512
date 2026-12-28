@@ -1,15 +1,17 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
-import { loadAppData } from './stores/appData'
+import { startLiveData } from './stores/appData'
 import { useScoreboardStore } from './stores/scoreboard'
 import Program from './components/Program.vue'
 import Overlay from './components/Overlay.vue'
 import VideoTitle from './components/VideoTitle.vue'
+import Admin from './components/Admin.vue'
 
 const routes = {
   "/": Program,
   "overlay": Overlay,
   "video": VideoTitle,
+  "admin": Admin,
 }
 
 const currentPath = ref<string>(window.location.hash)
@@ -21,7 +23,7 @@ const currentView = computed(() => {
 })
 
 onMounted(() => {
-  loadAppData()
+  startLiveData()
   scoreboardStore.connect()
 })
 
