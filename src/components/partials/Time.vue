@@ -1,10 +1,3 @@
-<script setup lang="ts">
-import type { GameData } from '../../types';
-
-
-defineProps<{ game: GameData, is_active: boolean }>()
-</script>
-
 <template>
 	<div class="relative text-yellow -mb-4">
 		<div v-if="is_active"
@@ -17,5 +10,12 @@ defineProps<{ game: GameData, is_active: boolean }>()
 			class="absolute bottom-1/2 left-0 bg-white w-full h-1.5 -rotate-12 translate-y-1/2"></div>
 	</div>
 </template>
+
+<script setup lang="ts">
+import type { GameData } from '../../types';
+
+
+defineProps<{ game: GameData, is_active: boolean }>()
+</script>
 
 <style scoped></style>

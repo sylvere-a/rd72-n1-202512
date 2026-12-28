@@ -1,13 +1,3 @@
-<script setup lang="ts">
-import { computed } from 'vue'
-import { SparklesIcon } from '@heroicons/vue/24/solid'
-import { appDataStore } from '../../stores/appData';
-
-const props = defineProps<{ team: number, win?: boolean, right?: boolean, mode: 'program' | 'overlay', is_active: boolean }>()
-
-const teamData = computed(() => appDataStore.data?.teams[props.team])
-</script>
-
 <template>
 	<div class="relative flex flex-row items-center gap-1">
 		<div class="relative" :class="{ 'order-last -scale-x-100': right }">
@@ -25,5 +15,15 @@ const teamData = computed(() => appDataStore.data?.teams[props.team])
 		</p>
 	</div>
 </template>
+
+<script setup lang="ts">
+import { computed } from 'vue'
+import { SparklesIcon } from '@heroicons/vue/24/solid'
+import { appDataStore } from '../../stores/appData';
+
+const props = defineProps<{ team: number, win?: boolean, right?: boolean, mode: 'program' | 'overlay', is_active: boolean }>()
+
+const teamData = computed(() => appDataStore.data?.teams[props.team])
+</script>
 
 <style scoped></style>

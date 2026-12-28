@@ -1,14 +1,3 @@
-<script setup lang="ts">
-import { computed } from 'vue'
-import { appDataStore } from '../stores/appData'
-import Game from './partials/Game.vue'
-import Intermission from './partials/Intermission.vue'
-
-const activeGame = computed(() =>
-	appDataStore.data?.days.flatMap((day) => day.games).find((game) => game.status === 'active')
-)
-</script>
-
 <template>
 	<div class="w-full h-full p-8 flex flex-col justify-end">
 		<div class="w-full grid grid-cols-4 items-end">
@@ -26,3 +15,14 @@ const activeGame = computed(() =>
 		</div>
 	</div>
 </template>
+
+<script setup lang="ts">
+import { computed } from 'vue'
+import { appDataStore } from '../stores/appData'
+import Game from './partials/Game.vue'
+import Intermission from './partials/Intermission.vue'
+
+const activeGame = computed(() =>
+	appDataStore.data?.days.flatMap((day) => day.games).find((game) => game.status === 'active')
+)
+</script>

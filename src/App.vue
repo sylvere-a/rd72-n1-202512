@@ -1,3 +1,7 @@
+<template>
+  <Component :is="currentView"></Component>
+</template>
+
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { startLiveData } from './stores/appData'
@@ -31,9 +35,5 @@ window.addEventListener('hashchange', () => {
   currentPath.value = window.location.hash
 })
 </script>
-
-<template>
-  <Component :is="currentView"></Component>
-</template>
 
 <style scoped></style>

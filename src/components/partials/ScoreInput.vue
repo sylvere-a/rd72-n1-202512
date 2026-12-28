@@ -1,3 +1,9 @@
+<template>
+	<input v-model="draft" v-select-on-focus type="text" inputmode="numeric" :aria-label="label" placeholder="–"
+		class="w-full min-w-0 h-8 rounded bg-obs-control px-2 text-center tabular-nums outline-obs-selected placeholder:text-obs-muted focus:outline-2 pointer-coarse:h-10 pointer-coarse:text-base"
+		@input="editing = true" @change="submit" @blur="editing = false">
+</template>
+
 <script setup lang="ts">
 import { ref, watch } from 'vue'
 import { vSelectOnFocus } from '../../directives/selectOnFocus'
@@ -24,9 +30,3 @@ function submit() {
 	emit('save', score)
 }
 </script>
-
-<template>
-	<input v-model="draft" v-select-on-focus type="text" inputmode="numeric" :aria-label="label" placeholder="–"
-		class="w-full min-w-0 h-8 rounded bg-obs-control px-2 text-center tabular-nums outline-obs-selected placeholder:text-obs-muted focus:outline-2 pointer-coarse:h-10 pointer-coarse:text-base"
-		@input="editing = true" @change="submit" @blur="editing = false">
-</template>

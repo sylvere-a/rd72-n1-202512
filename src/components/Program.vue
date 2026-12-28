@@ -1,10 +1,3 @@
-<script setup lang="ts">
-import Day from './partials/Day.vue'
-import { appDataStore } from '../stores/appData'
-import Intermission from './partials/Intermission.vue'
-import ContextMessage from './partials/ContextMessage.vue'
-</script>
-
 <template>
 	<div class="w-full h-full flex flex-col items-center justify-end gap-8 px-16 pt-20 pb-16">
 		<div v-if="appDataStore.data" class="w-full flex justify-between items-start">
@@ -17,3 +10,10 @@ import ContextMessage from './partials/ContextMessage.vue'
 		<Intermission />
 	</div>
 </template>
+
+<script setup lang="ts">
+import Day from './partials/Day.vue'
+import { appDataStore } from '../stores/appData'
+import Intermission from './partials/Intermission.vue'
+import ContextMessage from './partials/ContextMessage.vue'
+</script>

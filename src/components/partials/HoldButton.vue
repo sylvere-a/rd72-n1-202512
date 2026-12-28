@@ -1,3 +1,30 @@
+<template>
+	<button
+		type="button"
+		:disabled="disabled"
+		class="relative flex cursor-pointer touch-manipulation items-center justify-center overflow-hidden rounded select-none [-webkit-touch-callout:none] disabled:cursor-not-allowed disabled:opacity-40"
+		:class="[background, text]"
+		@pointerdown="press"
+		@pointerup="cancel"
+		@pointerleave="cancel"
+		@pointercancel="cancel"
+		@blur="cancel"
+		@contextmenu.prevent
+		@keydown.enter.space.prevent="pressKey"
+		@keyup.enter.space.prevent="cancel"
+	>
+		<span
+			ref="bar"
+			class="absolute inset-0 origin-left"
+			:class="fill"
+			style="transform: scaleX(0)"
+		></span>
+		<span class="relative">
+			<slot />
+		</span>
+	</button>
+</template>
+
 <script setup lang="ts">
 import { onBeforeUnmount, useTemplateRef } from 'vue'
 
@@ -57,30 +84,3 @@ function pressKey(event: KeyboardEvent) {
 
 onBeforeUnmount(() => holding?.cancel())
 </script>
-
-<template>
-	<button
-		type="button"
-		:disabled="disabled"
-		class="relative flex cursor-pointer touch-manipulation items-center justify-center overflow-hidden rounded select-none [-webkit-touch-callout:none] disabled:cursor-not-allowed disabled:opacity-40"
-		:class="[background, text]"
-		@pointerdown="press"
-		@pointerup="cancel"
-		@pointerleave="cancel"
-		@pointercancel="cancel"
-		@blur="cancel"
-		@contextmenu.prevent
-		@keydown.enter.space.prevent="pressKey"
-		@keyup.enter.space.prevent="cancel"
-	>
-		<span
-			ref="bar"
-			class="absolute inset-0 origin-left"
-			:class="fill"
-			style="transform: scaleX(0)"
-		></span>
-		<span class="relative">
-			<slot />
-		</span>
-	</button>
-</template>

@@ -1,82 +1,3 @@
-<script setup lang="ts">
-import { computed, ref, watch } from 'vue'
-import { storeToRefs } from 'pinia'
-import { useLocalStorage } from '@vueuse/core'
-import { ArrowPathIcon, ArrowsRightLeftIcon, Cog6ToothIcon, XMarkIcon } from '@heroicons/vue/24/solid'
-import { appDataStore, saveGame, saveState, saveSync, type GameUpdate } from '../stores/appData'
-import { useScoreboardStore } from '../stores/scoreboard'
-import type { GameData } from '../types'
-import { vSelectOnFocus } from '../directives/selectOnFocus'
-import HoldButton from './partials/HoldButton.vue'
-import ScoreInput from './partials/ScoreInput.vue'
-
-const statuses: Array<{ value: GameData['status'], label: string }> = [
-	{ value: 'pending', label: 'Pending' },
-	{ value: 'active', label: 'Active' },
-	{ value: 'done', label: 'Finished' },
-]
-
-// 'settings' or the index of a day, remembered on each device
-const savedTab = useLocalStorage('admin-tab', '0')
-const activeTab = computed(() => {
-	const days = appDataStore.data?.days
-	const exists = savedTab.value === 'settings' || !days || days[Number(savedTab.value)]
-	return exists ? savedTab.value : '0'
-})
-
-// OBS look: 32px controls without borders, taller on touch screens
-const button = 'h-8 cursor-pointer rounded px-3 outline-obs-selected focus-visible:outline-2 pointer-coarse:h-10'
-const iconButton = 'flex size-8 shrink-0 cursor-pointer items-center justify-center rounded outline-obs-selected focus-visible:outline-2 disabled:cursor-not-allowed disabled:opacity-40'
-const colors = (selected: boolean) => selected ? 'bg-obs-selected' : 'bg-obs-control enabled:hover:bg-obs-hover'
-const tabColors = (selected: boolean) => selected
-	? 'border border-obs-tab-border bg-obs-selected'
-	: 'border border-transparent hover:border-obs-tab-hover-border hover:bg-obs-control'
-
-const saveError = ref('')
-// Local draft, so that live updates don't overwrite what is being typed
-const custom = ref(appDataStore.state.custom)
-const editingCustom = ref(false)
-watch(() => appDataStore.state.custom, (text) => { if (!editingCustom.value) custom.value = text })
-
-function saveCustom() {
-	editingCustom.value = false
-	run(saveState({ custom: custom.value }))
-}
-
-// Changing the fields' key recreates them, which also drops any text left in them
-const fieldsKey = ref(0)
-
-async function replaceScores(day: number, game: number, update: GameUpdate) {
-	await saveGame(day, game, update)
-	fieldsKey.value++
-}
-
-const teamName = (index: number) => appDataStore.data?.teams[index]?.name ?? '?'
-
-const { gameState: crg, hasScores: crgHasScores } = storeToRefs(useScoreboardStore())
-
-const isSwapped = (day: number, game: number) => appDataStore.state.swapped.includes(`${day}-${game}`)
-
-const isSynced = (day: number, game: number) =>
-	appDataStore.state.sync?.day === day && appDataStore.state.sync.game === game
-
-/** What CRG has for each side, in our team order */
-function crgTeams(day: number, game: number) {
-	const { team1Name, team2Name, team1Score, team2Score } = crg.value
-	const teams = [{ name: team1Name, score: team1Score }, { name: team2Name, score: team2Score }]
-	return isSwapped(day, game) ? teams.reverse() : teams
-}
-
-async function run(action: Promise<void>) {
-	try {
-		await action
-		saveError.value = ''
-	} catch (error) {
-		saveError.value = error instanceof Error ? error.message : 'Unknown error'
-	}
-}
-</script>
-
 <template>
 	<div class="min-h-full bg-obs-dock font-obs text-[13px] text-white">
 		<div class="mx-auto max-w-4xl px-1.5 pb-1.5">
@@ -192,3 +113,82 @@ async function run(action: Promise<void>) {
 		</div>
 	</div>
 </template>
+
+<script setup lang="ts">
+import { computed, ref, watch } from 'vue'
+import { storeToRefs } from 'pinia'
+import { useLocalStorage } from '@vueuse/core'
+import { ArrowPathIcon, ArrowsRightLeftIcon, Cog6ToothIcon, XMarkIcon } from '@heroicons/vue/24/solid'
+import { appDataStore, saveGame, saveState, saveSync, type GameUpdate } from '../stores/appData'
+import { useScoreboardStore } from '../stores/scoreboard'
+import type { GameData } from '../types'
+import { vSelectOnFocus } from '../directives/selectOnFocus'
+import HoldButton from './partials/HoldButton.vue'
+import ScoreInput from './partials/ScoreInput.vue'
+
+const statuses: Array<{ value: GameData['status'], label: string }> = [
+	{ value: 'pending', label: 'Pending' },
+	{ value: 'active', label: 'Active' },
+	{ value: 'done', label: 'Finished' },
+]
+
+// 'settings' or the index of a day, remembered on each device
+const savedTab = useLocalStorage('admin-tab', '0')
+const activeTab = computed(() => {
+	const days = appDataStore.data?.days
+	const exists = savedTab.value === 'settings' || !days || days[Number(savedTab.value)]
+	return exists ? savedTab.value : '0'
+})
+
+// OBS look: 32px controls without borders, taller on touch screens
+const button = 'h-8 cursor-pointer rounded px-3 outline-obs-selected focus-visible:outline-2 pointer-coarse:h-10'
+const iconButton = 'flex size-8 shrink-0 cursor-pointer items-center justify-center rounded outline-obs-selected focus-visible:outline-2 disabled:cursor-not-allowed disabled:opacity-40'
+const colors = (selected: boolean) => selected ? 'bg-obs-selected' : 'bg-obs-control enabled:hover:bg-obs-hover'
+const tabColors = (selected: boolean) => selected
+	? 'border border-obs-tab-border bg-obs-selected'
+	: 'border border-transparent hover:border-obs-tab-hover-border hover:bg-obs-control'
+
+const saveError = ref('')
+// Local draft, so that live updates don't overwrite what is being typed
+const custom = ref(appDataStore.state.custom)
+const editingCustom = ref(false)
+watch(() => appDataStore.state.custom, (text) => { if (!editingCustom.value) custom.value = text })
+
+function saveCustom() {
+	editingCustom.value = false
+	run(saveState({ custom: custom.value }))
+}
+
+// Changing the fields' key recreates them, which also drops any text left in them
+const fieldsKey = ref(0)
+
+async function replaceScores(day: number, game: number, update: GameUpdate) {
+	await saveGame(day, game, update)
+	fieldsKey.value++
+}
+
+const teamName = (index: number) => appDataStore.data?.teams[index]?.name ?? '?'
+
+const { gameState: crg, hasScores: crgHasScores } = storeToRefs(useScoreboardStore())
+
+const isSwapped = (day: number, game: number) => appDataStore.state.swapped.includes(`${day}-${game}`)
+
+const isSynced = (day: number, game: number) =>
+	appDataStore.state.sync?.day === day && appDataStore.state.sync.game === game
+
+/** What CRG has for each side, in our team order */
+function crgTeams(day: number, game: number) {
+	const { team1Name, team2Name, team1Score, team2Score } = crg.value
+	const teams = [{ name: team1Name, score: team1Score }, { name: team2Name, score: team2Score }]
+	return isSwapped(day, game) ? teams.reverse() : teams
+}
+
+async function run(action: Promise<void>) {
+	try {
+		await action
+		saveError.value = ''
+	} catch (error) {
+		saveError.value = error instanceof Error ? error.message : 'Unknown error'
+	}
+}
+</script>

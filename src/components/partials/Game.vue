@@ -1,20 +1,3 @@
-<script setup lang="ts">
-import { computed } from 'vue'
-import type { GameData } from '../../types'
-import Time from './Time.vue';
-import Team from './Team.vue';
-import Score from './Score.vue';
-
-const props = defineProps<{ game: GameData, mode: 'program' | 'overlay' }>()
-
-const is_active = computed<boolean>(() => props.mode == 'program' && props.game.status == 'active')
-
-const game_is_done = computed<boolean>(() => props.game.status == 'done')
-const has_score = computed<boolean>(() => props.game.status != 'pending' && props.game.score_a > -1 && props.game.score_b > -1)
-const team_a_won = computed<boolean>(() => game_is_done.value && has_score.value && props.game.score_a > props.game.score_b)
-const team_b_won = computed<boolean>(() => game_is_done.value && has_score.value && props.game.score_a < props.game.score_b)
-</script>
-
 <template>
 	<div class="flex flex-col items-center w-full py-1 text-2xl">
 		<Time v-if="mode == 'program'" :game="game" :is_active="is_active"></Time>
@@ -33,5 +16,22 @@ const team_b_won = computed<boolean>(() => game_is_done.value && has_score.value
 		</div>
 	</div>
 </template>
+
+<script setup lang="ts">
+import { computed } from 'vue'
+import type { GameData } from '../../types'
+import Time from './Time.vue';
+import Team from './Team.vue';
+import Score from './Score.vue';
+
+const props = defineProps<{ game: GameData, mode: 'program' | 'overlay' }>()
+
+const is_active = computed<boolean>(() => props.mode == 'program' && props.game.status == 'active')
+
+const game_is_done = computed<boolean>(() => props.game.status == 'done')
+const has_score = computed<boolean>(() => props.game.status != 'pending' && props.game.score_a > -1 && props.game.score_b > -1)
+const team_a_won = computed<boolean>(() => game_is_done.value && has_score.value && props.game.score_a > props.game.score_b)
+const team_b_won = computed<boolean>(() => game_is_done.value && has_score.value && props.game.score_a < props.game.score_b)
+</script>
 
 <style scoped></style>
