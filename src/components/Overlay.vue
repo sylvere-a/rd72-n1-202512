@@ -1,21 +1,17 @@
 <script setup lang="ts">
-import { computed, onMounted } from 'vue'
-import { appDataStore, loadAppData } from '../stores/appData'
+import { computed } from 'vue'
+import { appDataStore } from '../stores/appData'
 import Game from './partials/Game.vue'
 import Intermission from './partials/Intermission.vue'
 
 const activeGame = computed(() =>
 	appDataStore.data?.days.flatMap((day) => day.games).find((game) => game.status === 'active')
 )
-
-onMounted(() => {
-	loadAppData()
-})
 </script>
 
 <template>
 	<div class="w-full h-full p-8 flex flex-col justify-end">
-		<div class="w-full grid grid-cols-4 items-end" @click="loadAppData">
+		<div class="w-full grid grid-cols-4 items-end">
 			<div class="flex flex-col uppercase text-4xl text-yellow font-bold leading-[0.75em] col-span-1 w-content">
 				<span>Roller Derby</span>
 				<span class="font-light text-[0.68em]">Nationale 3 - Zone 6</span>
