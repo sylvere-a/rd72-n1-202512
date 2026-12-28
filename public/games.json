@@ -4,12 +4,12 @@
 			"name": "Samedi",
 			"games": [
 				{
-					"status": "pending",
+					"status": "active",
 					"time": "12:30",
 					"team_a": 1,
 					"team_b": 2,
-					"score_a": -1,
-					"score_b": -1
+					"score_a": 0,
+					"score_b": 0
 				},
 				{
 					"status": "pending",

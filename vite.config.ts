@@ -4,13 +4,15 @@ import tailwindcss from "@tailwindcss/vite";
 import liveData from "./vite-plugin-live-data.ts";
 
 // https://vite.dev/config/
+const wsproxy = "ws://localhost:8001";
+
 export default defineConfig({
-	plugins: [vue(), tailwindcss(), liveData()],
+	plugins: [vue(), tailwindcss(), liveData({ scoreboard: `${wsproxy}/WS/` })],
 	server: {
 		host: true,
 		proxy: {
 			"/WS/": {
-				target: "ws://localhost:8001",
+				target: wsproxy,
 				ws: true,
 				changeOrigin: true,
 				rewriteWsOrigin: true,

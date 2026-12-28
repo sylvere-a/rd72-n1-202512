@@ -2,7 +2,8 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import type { IncomingMessage } from "node:http";
 import { basename, resolve } from "node:path";
 import type { Plugin } from "vite";
-import type { AppData, GameData, LiveState } from "./src/types.ts";
+import { followCrgScores } from "./crg-scores.ts";
+import { defaultLiveState, type AppData, type GameData, type LiveState } from "./src/types.ts";
 
 const STATUSES = ["pending", "active", "done"];
 
@@ -21,6 +22,8 @@ function readJson<T>(path: string): T {
 function writeJson(path: string, data: unknown) {
 	writeFileSync(path, JSON.stringify(data, null, "\t") + "\n");
 }
+
+const readState = (path: string): LiveState => ({ ...defaultLiveState, ...readJson<Partial<LiveState>>(path) });
 
 function updateGame(path: string, body: Record<string, unknown>) {
 	const data = readJson<AppData>(path);
@@ -48,7 +51,7 @@ function updateGame(path: string, body: Record<string, unknown>) {
 }
 
 function updateState(path: string, body: Record<string, unknown>) {
-	const state = readJson<LiveState>(path);
+	const state = readState(path);
 	for (const key of ["message", "custom"] as const) {
 		if (body[key] === undefined) continue;
 		if (typeof body[key] !== "string") throw new Error(`Invalid ${key}`);
@@ -58,14 +61,14 @@ function updateState(path: string, body: Record<string, unknown>) {
 }
 
 /** Dev server only: saves the admin page's changes to public/*.json and tells open screens to re-read them. */
-export default function liveData(): Plugin {
+export default function liveData({ scoreboard }: { scoreboard: string }): Plugin {
 	return {
 		name: "live-data",
 		apply: "serve",
 		configResolved(config) {
 			// Must exist before Vite lists the public files, or it isn't served until the next start
 			const path = resolve(config.publicDir, "state.json");
-			if (!existsSync(path)) writeJson(path, { message: "", custom: "" });
+			if (!existsSync(path)) writeJson(path, defaultLiveState);
 		},
 		configureServer(server) {
 			const file = (name: string) => resolve(server.config.publicDir, name);
@@ -74,10 +77,66 @@ export default function liveData(): Plugin {
 			const watched = [gamesPath, statePath, file("messages.json")];
 			const notify = () => server.ws.send("live-data:changed");
 
+			/** Copies CRG's scores to the synced game, or stops the sync if it no longer applies */
+			function applySync() {
+				try {
+					const state = readState(statePath);
+					if (!state.sync) return;
+					const { day, game, crgGame } = state.sync;
+					const data = readJson<AppData>(gamesPath);
+					const target = data.days[day]?.games[game];
+					const scores = crg.current();
+
+					// If CRG has loaded another game, its scores must not replace the ones of this game
+					if (target?.status !== "active" || (scores && scores.game !== crgGame)) {
+						writeJson(statePath, { ...state, sync: null });
+						notify();
+						return;
+					}
+					if (!scores) return;
+
+					const isSwapped = state.swapped.includes(`${day}-${game}`);
+					const [score_a, score_b] = isSwapped ? [scores.team2, scores.team1] : [scores.team1, scores.team2];
+					if (target.score_a === score_a && target.score_b === score_b) return;
+					Object.assign(target, { score_a, score_b });
+					writeJson(gamesPath, data);
+					notify();
+				} catch (error) {
+					server.config.logger.error(`CRG sync: ${error instanceof Error ? error.message : error}`);
+				}
+			}
+
+			function updateSync(body: Record<string, unknown>) {
+				const { day, game } = body as { day: number; game: number };
+				const target = readJson<AppData>(gamesPath).days[day]?.games[game];
+				if (!target) throw new Error("Unknown game");
+				const state = readState(statePath);
+				const key = `${day}-${game}`;
+
+				if (typeof body.swapped === "boolean") {
+					state.swapped = state.swapped.filter((other) => other !== key);
+					if (body.swapped) state.swapped.push(key);
+				}
+				if (body.sync === true) {
+					const scores = crg.current();
+					if (target.status !== "active") throw new Error("Only the active game can be synced");
+					if (!scores) throw new Error("CRG is not connected");
+					state.sync = { day, game, crgGame: scores.game };
+				} else if (body.sync === false) {
+					state.sync = null;
+				}
+				writeJson(statePath, state);
+			}
+
+			const crg = followCrgScores(scoreboard, applySync);
+			server.httpServer?.once("close", crg.stop);
+
 			// Also covers manual edits of the files
 			server.watcher.add(watched);
 			server.watcher.on("change", (path) => {
-				if (watched.includes(resolve(path))) notify();
+				if (!watched.includes(resolve(path))) return;
+				notify();
+				applySync();
 			});
 
 			// Vite streams public files, so a save during the transfer could send a corrupt one.
@@ -91,16 +150,19 @@ export default function liveData(): Plugin {
 			});
 
 			server.middlewares.use("/api/", async (req, res) => {
-				const isGame = req.url === "/game";
-				if (req.method !== "PATCH" || (!isGame && req.url !== "/state")) {
+				const update = new Map([
+					["/game", (body: Record<string, unknown>) => updateGame(gamesPath, body)],
+					["/state", (body: Record<string, unknown>) => updateState(statePath, body)],
+					["/sync", updateSync],
+				]).get(req.url ?? "");
+				if (req.method !== "PATCH" || !update) {
 					res.statusCode = 404;
 					res.end("Not found");
 					return;
 				}
 				try {
-					const body = await readBody(req);
-					if (isGame) updateGame(gamesPath, body);
-					else updateState(statePath, body);
+					update(await readBody(req));
+					applySync();
 					notify();
 					res.statusCode = 204;
 					res.end();

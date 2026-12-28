@@ -1,5 +1,5 @@
 import { computed, reactive } from 'vue'
-import type { AppData, LiveState } from '../types'
+import { defaultLiveState, type AppData, type LiveState } from '../types'
 
 type AppDataStore = {
   data: AppData | null
@@ -12,7 +12,7 @@ type AppDataStore = {
 export const appDataStore: AppDataStore = reactive({
   data: null,
   messages: {},
-  state: { message: '', custom: '' },
+  state: { ...defaultLiveState },
   isLoading: false,
   error: null
 })
@@ -40,7 +40,7 @@ export async function loadAppData() {
   const [games, messages, state] = await Promise.allSettled([
     fetchJson<AppData>('games.json'),
     fetchJson<Record<string, string>>('messages.json'),
-    fetchJson<LiveState>('state.json')
+    fetchJson<Partial<LiveState>>('state.json')
   ])
   // A newer load has started: its data is fresher
   if (load !== lastLoad) return
@@ -48,7 +48,7 @@ export async function loadAppData() {
   // A file that fails to load keeps its last good data on screen
   if (games.status === 'fulfilled') appDataStore.data = games.value
   if (messages.status === 'fulfilled') appDataStore.messages = messages.value
-  if (state.status === 'fulfilled') appDataStore.state = state.value
+  if (state.status === 'fulfilled') appDataStore.state = { ...defaultLiveState, ...state.value }
   const failed = [games, messages, state].find((result) => result.status === 'rejected')
   appDataStore.error = failed ? (failed.reason as Error).message : null
   appDataStore.isLoading = false
@@ -75,4 +75,7 @@ export type GameUpdate = { status?: string; score_a?: number; score_b?: number }
 
 export const saveGame = (day: number, game: number, update: GameUpdate) => save('/api/game', { day, game, ...update })
 
-export const saveState = (update: Partial<LiveState>) => save('/api/state', update)
+export const saveSync = (day: number, game: number, update: { sync?: boolean; swapped?: boolean }) =>
+  save('/api/sync', { day, game, ...update })
+
+export const saveState = (update: { message?: string; custom?: string }) => save('/api/state', update)
