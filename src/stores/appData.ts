@@ -17,9 +17,11 @@ export const appDataStore: AppDataStore = reactive({
   error: null
 })
 
+/** The sentence to show on screen: a | in the text is a line break */
 export const contextMessage = computed(() => {
   const { messages, state } = appDataStore
-  return state.message === 'custom' ? state.custom : (messages[state.message] ?? '')
+  const text = state.message === 'custom' ? state.custom : (messages[state.message] ?? '')
+  return text.replace(/\s*\|\s*/g, '\n')
 })
 
 async function fetchJson<T>(file: string): Promise<T> {

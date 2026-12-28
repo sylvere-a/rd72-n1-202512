@@ -1,5 +1,5 @@
 <template>
-	<p v-if="contextMessage" class="text-5xl text-center text-white">{{ contextMessage }}</p>
+	<p v-if="contextMessage" class="whitespace-pre-line text-5xl text-center text-white">{{ contextMessage }}</p>
 </template>
 
 <script setup lang="ts">
