@@ -12,6 +12,17 @@
 
 	--font-sans: "Squada One", sans-serif;
 
+	/* Admin page: OBS's default dark theme (Yami) */
+	--font-obs: "Open Sans", system-ui, sans-serif;
+	--color-obs-window: #1d1f26;
+	--color-obs-dock: #272a33;
+	--color-obs-control: #3c404d;
+	--color-obs-hover: #4d5263;
+	--color-obs-selected: #284cb8;
+	--color-obs-muted: #a5a9b5;
+	--color-obs-tab-border: #d2d2d2;
+	--color-obs-tab-hover-border: #464b59;
+
 	@keyframes pulse {
 		50% {
 			opacity: 1;

@@ -27,6 +27,6 @@ function submit() {
 
 <template>
 	<input v-model="draft" v-select-on-focus type="text" inputmode="numeric" :aria-label="label" placeholder="–"
-		class="w-full min-w-0 rounded border border-zinc-600 bg-zinc-900 px-2 py-2 text-center text-xl tabular-nums"
+		class="w-full min-w-0 h-8 rounded bg-obs-control px-2 text-center tabular-nums outline-obs-selected placeholder:text-obs-muted focus:outline-2 pointer-coarse:h-10 pointer-coarse:text-base"
 		@input="editing = true" @change="submit" @blur="editing = false">
 </template>

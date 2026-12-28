@@ -12,12 +12,12 @@
 					"score_b": -1
 				},
 				{
-					"status": "pending",
+					"status": "done",
 					"time": "15:00",
 					"team_a": 3,
 					"team_b": 0,
-					"score_a": -1,
-					"score_b": -1
+					"score_a": 11,
+					"score_b": 20
 				},
 				{
 					"status": "pending",
