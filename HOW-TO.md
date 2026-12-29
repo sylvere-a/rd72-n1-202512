@@ -45,12 +45,25 @@ Browser sources (1920 x 1080):
 |---|---|
 | Waiting screen | `http://localhost:5173/` |
 | Bottom banner | `http://localhost:5173/#overlay` |
+| Live score (CRG) | `http://<scoreboard PC IP>:8000/views/overlay/?theme=/themes/custom/never-track-down/` |
 
-The live score overlay is CRG's own, as a separate source.
+The live score is CRG's own overlay, with [our theme](#crg-theme).
 
 Admin dock: **Docks > Custom Browser Docks**, URL `http://localhost:5173/#admin`.
 
 From a phone on the same network: `http://<streaming PC IP>:5173/#admin`. If it doesn't load, see [Phone access](#phone-access-windows--wsl).
+
+## CRG theme
+
+Gives CRG's overlay our colours and fonts. Made for CRG v2027.2.
+
+1. On the scoreboard PC, copy the `crg-theme/never-track-down` folder into `html/themes/custom/` in the CRG folder. No restart needed.
+2. In OBS, use the **Live score** URL above. The theme only works with the `?theme=…` part.
+3. In CRG's Overlay Admin, choose what to show (score, clock, jammers…). Its preview doesn't show the theme.
+
+Team colours set in Overlay Admin replace the black box next to each name.
+
+After changing `theme.css`, copy the folder again, then refresh the source in OBS.
 
 ## Before the event
 
@@ -75,6 +88,7 @@ Hold the red button to clear scores.
 | Scores or clock are frozen | CRG and the network on the scoreboard PC |
 | Sync turned off by itself | CRG loaded another game |
 | Blank page or error in OBS | Dev server is running, then refresh the source or dock |
+| Live score has CRG's default look | The URL has the `?theme=…` part, and the theme folder is on the scoreboard PC |
 | Phone can't open the admin | [Phone access](#phone-access-windows--wsl) |
 
 ## Phone access (Windows + WSL)

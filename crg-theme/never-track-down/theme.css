@@ -1,0 +1,491 @@
+/*
+ * Never Track Down 2027: theme for the stream overlay of the CRG scoreboard (made for v2027.2).
+ *
+ * Install: copy this folder into html/themes/custom/ of the scoreboard.
+ * Use: open the overlay with /views/overlay/?theme=/themes/custom/never-track-down/
+ *
+ * CRG loads the theme before the overlay's own stylesheet. The rules start with #sb to win over it.
+ * Sizes are in rem, so that the overlay's "Scaling" setting keeps working.
+ */
+
+@font-face {
+	font-family: "Bangers";
+	src: url("Bangers-Regular.ttf") format("truetype");
+}
+
+/* Kalam's bold digits, all with the same width, so that the clocks don't wobble */
+@font-face {
+	font-family: "NTD Digits";
+	src: url("NTD-Digits.woff2") format("woff2");
+	font-weight: 700;
+	ascent-override: 116.5%;
+	descent-override: 43%;
+}
+
+/* The overrides centre Kalam's capitals in their line */
+@font-face {
+	font-family: "Kalam";
+	src: url("Kalam-400.woff2") format("woff2");
+	font-weight: 400;
+	ascent-override: 116.5%;
+	descent-override: 43%;
+}
+
+@font-face {
+	font-family: "Kalam";
+	src: url("Kalam-700.woff2") format("woff2");
+	font-weight: 700;
+	ascent-override: 116.5%;
+	descent-override: 43%;
+}
+
+#sb {
+	--yellow: #e8e884;
+	--pink: #f79ab6;
+	--purple: #9631cc;
+	--title: "Bangers", sans-serif;
+	--text: "Kalam", cursive;
+	/* For the clocks. The other numbers use --text, as Bangers' 1 and 7 look too much alike, except the period and jam numbers */
+	--digits: "NTD Digits", "Kalam", cursive;
+
+	font-family: var(--text);
+}
+
+/* Slanted bars, by 12 degrees: --slant is 0.21 x the height of the bar */
+#sb .TeamBox .Indicator,
+#sb .TeamBox .SmallIndicator,
+#sb .TeamBox .Name.Box,
+#sb .TeamBox .Score,
+#sb .TeamBox .Mini,
+#sb .TeamBox .DotTimeouts,
+#sb .TeamBox .JammerWrapper,
+#sb .ClockBox > .SlideDown,
+#sb .OverlayPanel h1,
+#sb .OverlayPanel h2,
+#sb .PPJBox h4 {
+	clip-path: polygon(var(--slant) 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+}
+
+/********* Teams *********/
+#sb .TeamBox {
+	--row: 2.5rem;
+	--slant: 0.53rem;
+	/* Between two bars */
+	--gap: 0.2rem;
+
+	width: auto;
+	font-family: var(--title);
+	font-size: 1.9rem;
+	font-weight: normal;
+	line-height: var(--row);
+}
+
+#sb .TeamBox.Lineups.UseLT {
+	width: calc(100% - 26rem);
+	max-width: none;
+}
+
+#sb .TeamBox [Team] {
+	display: flex;
+	height: var(--row);
+	margin-bottom: var(--gap);
+}
+
+#sb .TeamBox .Team {
+	display: flex;
+	flex: none;
+	width: auto;
+	border: 0;
+	border-radius: 0;
+	background: none;
+}
+
+#sb .TeamBox .Indicator,
+#sb .TeamBox .SmallIndicator,
+#sb .TeamBox .Team > .Box,
+#sb .TeamBox .JammerWrapper {
+	box-sizing: border-box;
+	flex: none;
+	height: var(--row);
+	margin-left: calc(var(--gap) - var(--slant));
+	padding: 0 var(--slant);
+	border: 0;
+	border-radius: 0;
+	line-height: var(--row);
+}
+
+/* Black, unless the team has colours in the overlay's settings */
+#sb .TeamBox .Indicator,
+#sb .TeamBox .SmallIndicator {
+	width: 3rem;
+	margin-left: 0;
+	background: black;
+	color: white;
+	font-size: 1.5rem;
+}
+
+#sb .TeamBox .SmallIndicator {
+	width: 1.6rem;
+}
+
+#sb .TeamBox .Team .Name {
+	width: 14rem;
+	padding-left: 1rem;
+	background: var(--yellow);
+	color: black;
+	font-size: 1.9rem;
+	text-overflow: ellipsis;
+}
+
+#sb .TeamBox .Team .Score {
+	width: 5.4rem;
+	background: var(--purple);
+	color: white;
+	font-size: 2rem;
+	text-align: center;
+	font-family: var(--text);
+	font-weight: bold;
+}
+
+/* Points of the jam */
+#sb .TeamBox .Team .Mini {
+	width: 3rem;
+	background: var(--pink);
+	color: black;
+	font-size: 1.5rem;
+	font-family: var(--text);
+	font-weight: bold;
+}
+
+#sb .TeamBox .Team .Mini .JamScore.NoInitial:not(.Overtime) {
+	color: rgb(0 0 0 / 0.35);
+}
+
+/* A thin column: three timeouts, then the official review in yellow. The used ones are dimmed */
+#sb .TeamBox .Team .DotTimeouts {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.14rem;
+	width: 1.6rem;
+	padding: 0;
+	background: black;
+}
+
+/* Each dot is a bit more to the left than the one above, to follow the slant */
+#sb .TeamBox .Team .Dot {
+	width: 0.4rem;
+	height: 0.4rem;
+	margin: 0;
+	background: white;
+	transform: translateX(var(--shift));
+}
+
+#sb .TeamBox .Team .Timeout1 {
+	--shift: 0.18rem;
+}
+
+#sb .TeamBox .Team .Timeout2 {
+	--shift: 0.06rem;
+}
+
+#sb .TeamBox .Team .Timeout3 {
+	--shift: -0.05rem;
+}
+
+#sb .TeamBox .Team .Dot.OfficialReview1 {
+	--shift: -0.18rem;
+
+	margin-top: 0.1rem;
+	background: var(--yellow);
+}
+
+#sb .TeamBox .Team .Dot.OfficialReview1.Retained {
+	background: var(--pink);
+}
+
+#sb .TeamBox .Team .Dot.Used {
+	opacity: 0.25;
+}
+
+/* Jammers, or full lineups */
+#sb .TeamBox .JammerWrapper {
+	width: 16rem;
+	padding: 0;
+}
+
+#sb .TeamBox.Lineups.UseLT .JammerWrapper {
+	flex: 1;
+}
+
+#sb .TeamBox .JammerBox {
+	box-sizing: border-box;
+	width: 100%;
+	height: 100%;
+	padding: 0;
+	border-radius: 0;
+	background: white;
+	color: black;
+	font-family: var(--text);
+	font-size: 1.25rem;
+	font-weight: bold;
+}
+
+#sb .TeamBox .JammerBox > div {
+	padding: 0 0.3rem;
+	font-size: 1.25rem;
+}
+
+#sb .TeamBox.Lineups.UseLT .JammerBox > div {
+	min-width: 0;
+	border-color: rgb(0 0 0 / 0.2);
+	font-size: 1.1rem;
+}
+
+#sb .TeamBox .JammerBox .Name {
+	text-overflow: ellipsis;
+}
+
+#sb .TeamBox.Lineups.UseLT .JammerBox .Penalized:not(.InBox) {
+	background: var(--yellow);
+	color: black;
+}
+
+#sb .TeamBox.Lineups.UseLT .JammerBox .InBox {
+	background: var(--pink);
+	color: black;
+}
+
+#sb .TeamBox.Lineups.UseLT.InJam .Lead .JammerBox .Jamming {
+	background: var(--purple);
+	color: white;
+	animation: none;
+}
+
+/********* Clocks *********/
+#sb .TopClock {
+	--slant: 0.53rem;
+
+	width: 14rem;
+	border-radius: 0;
+	font-family: var(--title);
+	font-weight: normal;
+}
+
+#sb .ClockBox > .SlideDown {
+	box-sizing: border-box;
+	padding: 0 1rem;
+	border-radius: 0;
+	line-height: 2.5rem;
+}
+
+#sb .ClockBox > .SlideDown.Show {
+	max-height: 2.5rem;
+}
+
+#sb .ClockBox .ClockBarTop {
+	background: var(--yellow);
+	color: black;
+	font-size: 1.9rem;
+	font-family: var(--title);
+	font-weight: normal;
+}
+
+/* The overlay's script sets these colours on the element itself: white by default, pink for timeouts and intermissions */
+#sb .ClockBox .ClockBarMiddle {
+	--slant: 0.42rem;
+
+	background: white !important;
+	color: black;
+	font-size: 1.4rem;
+	line-height: 2rem;
+}
+
+#sb .ClockBox .ClockBarMiddle.Show {
+	max-height: 2rem;
+	padding: 0;
+}
+
+#sb .ClockBox .ClockBarMiddle[style*="red"],
+#sb .ClockBox .ClockBarMiddle[style*="rgb(255, 0, 0)"],
+#sb .ClockBox .ClockBarMiddle[style*="blue"],
+#sb .ClockBox .ClockBarMiddle[style*="rgb(0, 0, 255)"] {
+	background: var(--pink) !important;
+}
+
+#sb .ClockBox .ClockBarBottom {
+	background: var(--purple);
+	color: white;
+	font-size: 2rem;
+	font-family: var(--digits);
+	font-weight: bold;
+}
+
+/********* Panels *********/
+#sb .OverlayPanel h1,
+#sb .OverlayPanel h2,
+#sb .OverlayPanel h4 {
+	padding: 0 1.5rem;
+	border-radius: 0;
+	font-family: var(--title);
+	font-weight: normal;
+	line-height: 4rem;
+}
+
+#sb .OverlayPanel h1 {
+	--slant: 0.85rem;
+
+	background: var(--yellow);
+	color: black;
+	font-size: 3rem;
+}
+
+#sb .OverlayPanel h2 {
+	--slant: 0.6rem;
+
+	background: var(--pink);
+	color: black;
+	font-family: var(--text);
+	font-size: 1.7rem;
+	font-weight: bold;
+	line-height: 2.8rem;
+}
+
+/* Rosters and penalties */
+#sb .OverlayPanel .Skater,
+#sb .OverlayPanel .Skater .Number {
+	border-radius: 0;
+}
+
+#sb .OverlayPanel .Skater {
+	background: white;
+	color: black;
+}
+
+#sb .RosterTeam .Skater {
+	margin-bottom: 0.2rem;
+}
+
+#sb .OverlayPanel .Skater .Number {
+	box-sizing: border-box;
+	background: var(--purple);
+	color: white;
+	font-family: var(--text);
+	font-weight: bold;
+}
+
+#sb .OverlayPanel .Skater .Name {
+	box-sizing: border-box;
+	padding-left: 0.6em;
+	color: black;
+}
+
+#sb .RosterTeam .Skater .Flags {
+	color: var(--purple);
+}
+
+#sb .PenaltyTeam .SortBox {
+	border-radius: 0;
+}
+
+#sb .PenaltyTeam .Skater:nth-child(even) {
+	background: #f3e9f9;
+}
+
+#sb .PenaltyTeam .Skater .Number {
+	width: 8%;
+	padding: 0;
+	text-align: center;
+}
+
+#sb .PenaltyTeam .Skater .Penalty {
+	border-radius: 0;
+	background: black;
+	color: white;
+	font-family: var(--title);
+	font-weight: normal;
+}
+
+#sb .PenaltyTeam .Skater[warn="1"] .Penalty {
+	background: var(--yellow);
+	color: black;
+}
+
+#sb .PenaltyTeam .Skater[warn="2"] .Penalty {
+	background: var(--pink);
+	color: black;
+}
+
+#sb .PenaltyTeam .Skater[warn="3"] .Penalty {
+	background: #d0021b;
+	color: white;
+}
+
+/* Points per jam */
+#sb .PPJBox h4 {
+	--slant: 0.6rem;
+
+	background: var(--pink);
+	color: black;
+	font-size: 1.9rem;
+	line-height: 2.8rem;
+}
+
+#sb .PPJContainer {
+	background: white;
+}
+
+#sb .GraphBlock {
+	background: var(--purple);
+}
+
+#sb [Team="2"] .GraphBlock {
+	background: var(--pink);
+}
+
+#sb .Points,
+#sb .JammerStar {
+	font-size: 1.1rem;
+	color: black;
+	font-family: var(--text);
+	font-weight: bold;
+}
+
+/* Lower third: against the left edge, so only its right side is slanted */
+#sb .LowerThird h4,
+#sb .LowerThird h5 {
+	padding: 0 2.5rem;
+	border-radius: 0;
+	clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+}
+
+#sb .LowerThird h4 {
+	--slant: 0.85rem;
+
+	background: var(--yellow);
+	color: black;
+	font-size: 3rem;
+}
+
+#sb .LowerThird h5 {
+	--slant: 0.6rem;
+
+	background: var(--pink);
+	color: black;
+	font-size: 1.7rem;
+	line-height: 2.8rem;
+}
+
+/* Next game */
+#sb .Upcoming .UpcomingVS {
+	width: 9rem;
+	padding: 0;
+	border-radius: 0;
+	background: url("shout-bubble.svg") center / 100% 100% no-repeat;
+	color: black;
+	font-family: var(--title);
+	font-size: 3rem;
+	font-weight: normal;
+	line-height: 8rem;
+}
