@@ -761,167 +761,51 @@
 </template>
 
 <script setup lang="ts">
-import { nextTick, ref, useTemplateRef } from 'vue'
+import { useTemplateRef } from 'vue'
+import { useBurst } from '../../composables/useBurst'
 
-const logo = useTemplateRef('logo')
-const bursting = ref(false)
-const bursts = ref(1)
-
-/** Plays the burst animation, several times in a row if asked. Called again while it plays, it starts over. */
-async function burst(times = 1) {
-	bursting.value = false
-	bursts.value = times
-	await nextTick()
-	// Without this, the browser doesn't notice that the class was removed, and doesn't restart the animation
-	logo.value?.getBoundingClientRect()
-	bursting.value = true
-}
+const { bursting, bursts, burst } = useBurst(useTemplateRef('logo'))
 
 defineExpose({ burst })
 </script>
 
+<style scoped src="../../assets/logo-animations.css"></style>
+
 <style scoped>
-/* Each bubble sways around the tip of its tail (coordinates in the units of the scaled group) */
-.bubble {
-	animation: sway 2s ease-in-out infinite alternate;
-}
-
-.bubble-left,
-.bubble-left .bubble-voice {
-	transform-origin: 122px 50px;
-}
-
-.bubble-right,
-.bubble-right .bubble-voice {
-	transform-origin: 477px 119px;
+/* Coordinates in the units of the scaled group */
+.bubble-left {
+	--tail: 122px 50px;
 }
 
 .bubble-right {
-	/* Out of step with the left one */
-	animation-delay: -0.8s;
+	--tail: 477px 119px;
 }
 
-/*
- * The two bubbles sing in turn, then stay silent: 6s of singing and 15s of pause, in the same 21s cycle.
- * Changing the duration also changes the tempo: 1% is 0.21s
- */
-.bubble-voice {
-	animation: 21s ease-in-out infinite;
+.burst-left .mark-1 {
+	--inner-end: 41px 109px;
 }
 
-.bubble-left .bubble-voice {
-	animation-name: sing-left;
+.burst-left .mark-2 {
+	--inner-end: 47px 122px;
 }
 
-.bubble-right .bubble-voice {
-	animation-name: sing-right;
+.burst-left .mark-3 {
+	--inner-end: 58px 127px;
 }
 
-/* One pulse per syllable: "J'ai deux pas-sions", ta ta ta taaa. Lasts 2.8s */
-@keyframes sing-left {
-
-	0%,
-	2%,
-	4%,
-	6% {
-		transform: scale(1);
-		animation-timing-function: ease-out;
-	}
-
-	0.67%,
-	2.67%,
-	4.67% {
-		transform: scale(1.1);
-	}
-
-	7%,
-	10.67% {
-		transform: scale(1.15);
-	}
-
-	13.33%,
-	100% {
-		transform: scale(1);
-	}
+.burst-right .mark-1 {
+	--inner-end: 527px 47px;
 }
 
-/*
- * "Le der-by, la ré-vo-lu-tion", ta ta ta ta ta ta ta taaa. From 3.1s to 6.1s.
- * Short syllables take 0.21s, half as long as the left one's. The long one takes 1.54s, like the left one's
- */
-@keyframes sing-right {
-	0% {
-		transform: scale(1);
-	}
-
-	14.67%,
-	15.67%,
-	16.67%,
-	17.67%,
-	18.67%,
-	19.67%,
-	20.67%,
-	21.67% {
-		transform: scale(1);
-		animation-timing-function: ease-out;
-	}
-
-	15%,
-	16%,
-	17%,
-	18%,
-	19%,
-	20%,
-	21% {
-		transform: scale(1.1);
-	}
-
-	22.67%,
-	26.33% {
-		transform: scale(1.15);
-	}
-
-	29%,
-	100% {
-		transform: scale(1);
-	}
+.burst-right .mark-2 {
+	--inner-end: 540px 46px;
 }
 
-@keyframes sway {
-	from {
-		transform: rotate(-3deg);
-	}
-
-	to {
-		transform: rotate(3deg);
-	}
+.burst-right .mark-3 {
+	--inner-end: 554px 56px;
 }
 
-/*
- * The small shapes pop one after the other, one per second: 6 shapes, so a 6s cycle.
- * Each pop also turns the shape by 180° counterclockwise, so a full turn takes 2 cycles: 12s.
- */
-.shapes>*,
-.shapes path {
-	/* Fixed point: a group's own box changes size while the shape in it pops, which would move the anchor */
-	transform-origin: var(--center);
-	animation-delay: var(--delay);
-	animation-iteration-count: infinite;
-}
-
-.shapes>* {
-	animation-name: turn;
-	animation-duration: 12s;
-	/* Goes a little too far, then comes back */
-	animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.shapes path {
-	animation-name: pop;
-	animation-duration: 6s;
-	animation-timing-function: ease-in-out;
-}
-
+/* Where each shape turns, and when it pops: one per second, in the 6s cycle */
 .star-left {
 	--center: 40.6px 72.5px;
 	--delay: 0s;
@@ -950,126 +834,5 @@ defineExpose({ burst })
 .star-bottom {
 	--center: 329.4px 134.4px;
 	--delay: 5s;
-}
-
-/* Elastic: quick scale up, then smaller and smaller bounces around the original size. Lasts 0.9s of the 6s */
-@keyframes pop {
-	0% {
-		transform: scale(1);
-	}
-
-	2.5% {
-		transform: scale(1.5);
-	}
-
-	5% {
-		transform: scale(0.8);
-	}
-
-	7.5% {
-		transform: scale(1.12);
-	}
-
-	10% {
-		transform: scale(0.95);
-	}
-
-	12.5% {
-		transform: scale(1.02);
-	}
-
-	15%,
-	100% {
-		transform: scale(1);
-	}
-}
-
-/* Each half turn takes 0.6s of the 12s */
-@keyframes turn {
-	0% {
-		transform: rotate(0deg);
-	}
-
-	5%,
-	50% {
-		transform: rotate(-180deg);
-	}
-
-	55%,
-	100% {
-		transform: rotate(-360deg);
-	}
-}
-
-/*
- * The three marks of a burst grow one after the other, 0.06s apart, then shrink back in the same order.
- * They grow away from the logo, from their inner end. Both bursts play together, when burst() is called.
- */
-.bursting .mark {
-	animation: burst 0.67s;
-	animation-iteration-count: var(--bursts);
-	animation-delay: calc(var(--step) * 0.06s);
-}
-
-/* Both bursts go clockwise */
-.burst-left .mark-3,
-.burst-right .mark-1 {
-	--step: 0;
-}
-
-.burst .mark-2 {
-	--step: 1;
-}
-
-.burst-left .mark-1,
-.burst-right .mark-3 {
-	--step: 2;
-}
-
-.burst-left .mark-1 {
-	transform-origin: 41px 109px;
-}
-
-.burst-left .mark-2 {
-	transform-origin: 47px 122px;
-}
-
-.burst-left .mark-3 {
-	transform-origin: 58px 127px;
-}
-
-.burst-right .mark-1 {
-	transform-origin: 527px 47px;
-}
-
-.burst-right .mark-2 {
-	transform-origin: 540px 46px;
-}
-
-.burst-right .mark-3 {
-	transform-origin: 554px 56px;
-}
-
-/*
- * Shoots out fast and slows down into its full size, then shrinks back smoothly.
- * Grows in 0.2s, and shrinks from 36% (0.24s), just before the third mark reaches full size.
- * At rest from 60% (0.4s): with the 0.12s that the third mark is late, that leaves a 0.15s pause between two bursts
- */
-@keyframes burst {
-	0% {
-		transform: scale(1);
-		animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-	}
-
-	30%,
-	36% {
-		transform: scale(1.5);
-		animation-timing-function: ease-in-out;
-	}
-
-	60%,
-	100% {
-		transform: scale(1);
-	}
 }
 </style>
