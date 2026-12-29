@@ -13,6 +13,10 @@
 		<div class="min-h-26 flex items-center">
 			<ContextMessage />
 		</div>
+		<!-- For the background image, which OBS adds behind this page -->
+		<p class="fixed bottom-0 right-0 px-3 py-1 bg-white font-kalam text-lg leading-tight text-black">
+			Crédits photos&nbsp;: @stephanefarautphotographe &amp; @agrafuzz
+		</p>
 	</div>
 </template>
 
