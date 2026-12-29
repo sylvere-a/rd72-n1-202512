@@ -1,7 +1,11 @@
 <template>
-	<div class="my-8 first:mt-0 last:mb-0">
-		<h1 class="font-bold uppercase text-5xl mb-2 text-center text-yellow">{{ day.name }}</h1>
-		<Game v-for="game in day.games" :game="game" mode="program"></Game>
+	<div>
+		<h1 class="font-kalam font-bold uppercase text-5xl w-fit mx-auto mb-2 text-center text-black highlight before:bg-white">{{ day.name }}</h1>
+		<Game
+			v-for="game in day.games"
+			:game="game"
+			mode="program"
+		></Game>
 	</div>
 </template>
 

@@ -9,11 +9,14 @@
 	font-display: block;
 }
 
+/* Kalam sits too high in its line: the overrides lower it by 0.1em, which centres its capitals */
 @font-face {
 	font-family: "Kalam";
 	src: url("./assets/fonts/Kalam-400.woff2") format("woff2");
 	font-weight: 400;
 	font-display: block;
+	ascent-override: 116.5%;
+	descent-override: 43%;
 }
 
 @font-face {
@@ -21,6 +24,8 @@
 	src: url("./assets/fonts/Kalam-700.woff2") format("woff2");
 	font-weight: 700;
 	font-display: block;
+	ascent-override: 116.5%;
+	descent-override: 43%;
 }
 
 @theme {
@@ -48,6 +53,15 @@
 	--color-obs-tab-border: #d2d2d2;
 	--color-obs-tab-hover-border: #464b59;
 
+	/* The bars of the active game flash white */
+	--animate-flash: flash 2s ease-in-out infinite;
+
+	@keyframes flash {
+		50% {
+			background-color: white;
+		}
+	}
+
 	@keyframes pulse {
 		50% {
 			opacity: 1;
@@ -56,4 +70,17 @@
 	}
 }
 
-@layer utilities {}
+/* A slanted bar behind the text, as long as the text. Set its colour with before:bg-… */
+@utility highlight {
+	position: relative;
+	isolation: isolate;
+	padding: 0.25rem 0.75rem;
+
+	&::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: -10;
+		transform: skewX(-12deg);
+	}
+}

@@ -1,8 +1,9 @@
 <template>
-	<!-- Set the height with a class: the width follows. The content is centred on top of the bubble -->
+	<!-- Set the height with a class: the width follows, or set both to stretch the bubble. The content is centred on top of the bubble -->
 	<div class="grid place-items-center aspect-[679/414]">
 		<svg
 			viewBox="-1 0 679 414"
+			preserveAspectRatio="none"
 			xmlns="http://www.w3.org/2000/svg"
 			class="col-start-1 row-start-1 size-full"
 		>

@@ -4,28 +4,28 @@
 			"name": "Samedi",
 			"games": [
 				{
-					"status": "active",
+					"status": "done",
 					"time": "12:30",
 					"team_a": 1,
 					"team_b": 2,
-					"score_a": -1,
-					"score_b": -1
+					"score_a": 158,
+					"score_b": 241
 				},
 				{
-					"status": "pending",
+					"status": "done",
 					"time": "15:00",
 					"team_a": 3,
 					"team_b": 0,
-					"score_a": -1,
-					"score_b": -1
+					"score_a": 54,
+					"score_b": 97
 				},
 				{
-					"status": "pending",
+					"status": "done",
 					"time": "17:30",
 					"team_a": 3,
 					"team_b": 2,
-					"score_a": -1,
-					"score_b": -1
+					"score_a": 123,
+					"score_b": 456
 				}
 			]
 		},
@@ -33,28 +33,28 @@
 			"name": "Dimanche",
 			"games": [
 				{
-					"status": "pending",
+					"status": "done",
 					"time": "10:00",
 					"team_a": 3,
 					"team_b": 1,
-					"score_a": -1,
-					"score_b": -1
+					"score_a": 123,
+					"score_b": 456
 				},
 				{
-					"status": "pending",
+					"status": "done",
 					"time": "12:15",
 					"team_a": 1,
 					"team_b": 0,
-					"score_a": -1,
-					"score_b": -1
+					"score_a": 87,
+					"score_b": 154
 				},
 				{
-					"status": "pending",
+					"status": "active",
 					"time": "14:30",
 					"team_a": 2,
 					"team_b": 0,
-					"score_a": -1,
-					"score_b": -1
+					"score_a": 12,
+					"score_b": 54
 				}
 			]
 		}
