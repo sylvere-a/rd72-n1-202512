@@ -1,10 +1,8 @@
 <template>
 	<div class="w-full h-full p-8 flex flex-col justify-end">
 		<div class="w-full grid grid-cols-4 items-end">
-			<div class="flex flex-col uppercase text-4xl text-yellow font-bold leading-[0.75em] col-span-1 w-content">
-				<span>Roller Derby</span>
-				<span class="font-light text-[0.68em]">Nationale 3 - Zone 6</span>
-			</div>
+			<!-- The click is only for testing the burst animation -->
+			<EventLogo ref="logo" class="col-span-1 w-full h-auto" @click="logo?.burst()" />
 			<div class="flex justify-center items-center col-span-2">
 				<Game v-if="activeGame" :game="activeGame" mode="overlay" class="bg-yellow py-3 rounded-sm"></Game>
 				<Intermission v-else />
@@ -17,10 +15,20 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, useTemplateRef, watch } from 'vue'
 import { appDataStore } from '../stores/appData'
+import { useScoreboardStore } from '../stores/scoreboard'
+import EventLogo from './partials/EventLogo.vue'
 import Game from './partials/Game.vue'
 import Intermission from './partials/Intermission.vue'
+
+const logo = useTemplateRef('logo')
+const scoreboardStore = useScoreboardStore()
+
+// Bursts once when a jam starts and three times when it ends, but not when CRG first tells whether one is running
+watch(() => scoreboardStore.gameState.inJam, (inJam, wasInJam) => {
+	if (inJam !== null && wasInJam !== null) logo.value?.burst(inJam ? 1 : 3)
+})
 
 const activeGame = computed(() =>
 	appDataStore.data?.days.flatMap((day) => day.games).find((game) => game.status === 'active')

@@ -19,6 +19,8 @@ export type GameState = {
   currentPeriodNumber: number | null
   currentJamNumber: number | null
   currentJamTime: number | null
+  /** Null until CRG has told */
+  inJam: boolean | null
 }
 
 function pickLatest<T>(state: Record<string, unknown>, matcher: RegExp): T | null {
@@ -46,7 +48,8 @@ export const useScoreboardStore = defineStore('scoreboard', () => {
     gameState: null,
     currentPeriodNumber: null,
     currentJamNumber: null,
-    currentJamTime: null
+    currentJamTime: null,
+    inJam: null
   })
 
   const wsUrl = computed(() => {
@@ -77,6 +80,7 @@ export const useScoreboardStore = defineStore('scoreboard', () => {
     const intermissionRunning = pickLatest<boolean>(state, /(?:CurrentGame)\.Clock\(Intermission\)\.Running$/)
     const gamePhase = pickLatest<'Prepared' | 'Running' | 'Finished'>(state, /(?:CurrentGame)\.State$/)
     const currentPeriodNumber = pickLatest<number>(state, /(?:CurrentGame)\.CurrentPeriodNumber$/)
+    const inJam = pickLatest<boolean>(state, /(?:CurrentGame)\.InJam$/)
     const upcomingJamNumber = pickLatest<number>(state, /(?:CurrentGame)\.UpcomingJamNumber$/)
 
     if (typeof team1Name === 'string') gameState.value.team1Name = team1Name
@@ -94,6 +98,7 @@ export const useScoreboardStore = defineStore('scoreboard', () => {
     if (gamePhase === 'Prepared' || gamePhase === 'Running' || gamePhase === 'Finished')
       gameState.value.gameState = gamePhase
     if (typeof currentPeriodNumber === 'number') gameState.value.currentPeriodNumber = currentPeriodNumber
+    if (typeof inJam === 'boolean') gameState.value.inJam = inJam
     if (typeof upcomingJamNumber === 'number') {
       gameState.value.currentJamNumber = Math.max(0, upcomingJamNumber - 1)
     }
@@ -124,10 +129,15 @@ export const useScoreboardStore = defineStore('scoreboard', () => {
             'ScoreBoard.CurrentGame.Clock(Intermission).Running',
             'ScoreBoard.CurrentGame.State',
             'ScoreBoard.CurrentGame.CurrentPeriodNumber',
-            'ScoreBoard.CurrentGame.UpcomingJamNumber'
+            'ScoreBoard.CurrentGame.UpcomingJamNumber',
+            'ScoreBoard.CurrentGame.InJam'
           ]
         })
       )
+    },
+    onDisconnected() {
+      // Jams may start or end meanwhile: once reconnected, that must not look like it just happened
+      gameState.value.inJam = null
     },
     onMessage(_, event) {
       try {
