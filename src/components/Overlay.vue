@@ -1,14 +1,27 @@
 <template>
 	<div class="w-full h-full p-8 flex flex-col justify-end">
-		<div class="w-full grid grid-cols-4 items-end">
+		<div class="w-full grid grid-cols-4 items-center">
 			<!-- The click is only for testing the burst animation -->
-			<EventLogo ref="logo" class="col-span-1 w-full h-auto" @click="logo?.burst()" />
+			<EventLogo
+				ref="logo"
+				class="col-span-1 h-30 w-auto"
+				@click="logo?.burst()"
+			/>
 			<div class="flex justify-center items-center col-span-2">
-				<Game v-if="activeGame" :game="activeGame" mode="overlay" class="bg-yellow py-3 rounded-sm"></Game>
+				<Game
+					v-if="activeGame"
+					:game="activeGame"
+					mode="overlay"
+					class="py-3"
+				></Game>
 				<Intermission v-else />
 			</div>
 			<div class="flex justify-end col-span-1">
-				<img src="/logo_rd72.png" alt="Logo RD72" class="w-28 aspect-square object-contain -mr-3 -mb-3">
+				<img
+					src="/logo_rd72.png"
+					alt="Logo RD72"
+					class="h-30 w-auto"
+				>
 			</div>
 		</div>
 	</div>

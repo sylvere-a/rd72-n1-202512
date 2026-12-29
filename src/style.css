@@ -2,15 +2,40 @@
 /* Without this, saving a JSON file there reloads every open screen */
 @source not "../public";
 
+@font-face {
+	font-family: "Bangers";
+	src: url("./assets/fonts/Bangers-Regular.ttf") format("truetype");
+	font-weight: 400;
+	font-display: block;
+}
+
+@font-face {
+	font-family: "Kalam";
+	src: url("./assets/fonts/Kalam-400.woff2") format("woff2");
+	font-weight: 400;
+	font-display: block;
+}
+
+@font-face {
+	font-family: "Kalam";
+	src: url("./assets/fonts/Kalam-700.woff2") format("woff2");
+	font-weight: 700;
+	font-display: block;
+}
+
 @theme {
 	--color-magenta: #ff00ff;
 	--color-cyan: #00ffff;
 	--color-win: var(--color-yellow-300);
 	--color-aqua: #d0e6d7;
 	--color-blue: #292e54;
-	--color-yellow: #ffdd58;
+	--color-yellow: #e8e884;
+	--color-purple: #9631cc;
+	--color-pink: #f79ab6;
 
 	--font-sans: "Squada One", sans-serif;
+	--font-bangers: "Bangers", sans-serif;
+	--font-kalam: "Kalam", cursive;
 
 	/* Admin page: OBS's default dark theme (Yami) */
 	--font-obs: "Open Sans", system-ui, sans-serif;
