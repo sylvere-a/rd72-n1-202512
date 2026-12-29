@@ -4,7 +4,7 @@
 			<!-- The click is only for testing the burst animation -->
 			<EventLogo
 				ref="logo"
-				class="col-span-1 h-30 w-auto"
+				class="col-span-1 h-36 w-auto"
 				@click="logo?.burst()"
 			/>
 			<div class="flex justify-center items-center col-span-2">
