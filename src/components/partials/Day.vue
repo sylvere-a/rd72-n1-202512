@@ -1,6 +1,6 @@
 <template>
 	<div>
-		<h1 class="font-kalam font-bold uppercase text-5xl w-fit mx-auto mb-2 text-center text-black highlight before:bg-white">{{ day.name }}</h1>
+		<h1 class="font-kalam font-bold uppercase text-[3rem] leading-none w-fit mx-auto mb-2 text-center text-black highlight before:bg-white">{{ day.name }}</h1>
 		<Game
 			v-for="game in day.games"
 			:game="game"

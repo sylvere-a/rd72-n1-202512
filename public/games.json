@@ -12,20 +12,20 @@
 					"score_b": 241
 				},
 				{
-					"status": "done",
+					"status": "pending",
 					"time": "15:00",
 					"team_a": 3,
 					"team_b": 0,
-					"score_a": 54,
-					"score_b": 97
+					"score_a": -1,
+					"score_b": -1
 				},
 				{
-					"status": "done",
+					"status": "pending",
 					"time": "17:30",
 					"team_a": 3,
 					"team_b": 2,
-					"score_a": 123,
-					"score_b": 456
+					"score_a": -1,
+					"score_b": -1
 				}
 			]
 		},
@@ -41,12 +41,12 @@
 					"score_b": 456
 				},
 				{
-					"status": "done",
+					"status": "pending",
 					"time": "12:15",
 					"team_a": 1,
 					"team_b": 0,
-					"score_a": 87,
-					"score_b": 154
+					"score_a": -1,
+					"score_b": -1
 				},
 				{
 					"status": "active",

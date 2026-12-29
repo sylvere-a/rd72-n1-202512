@@ -1,17 +1,17 @@
 <template>
-	<div class="flex flex-col items-center gap-1 w-full py-2 text-2xl">
+	<div class="flex flex-col items-center gap-1 w-full py-2" :class="[mode == 'overlay' ? 'text-2xl' : 'text-[1.75rem]', { 'animate-flash': is_active }]">
 		<Time v-if="mode == 'program'" :game="game"></Time>
 		<div class="relative grid grid-cols-2">
-			<div class="flex flex-row gap-3 items-center justify-end" :class="mode == 'overlay' ? 'pr-19' : 'pr-9'">
-				<Team :team="game.team_a" :right="true" :is_active="is_active"></Team>
-				<Score v-if="has_score && mode == 'program'" :score="game.score_a" :win="team_a_won"></Score>
+			<div class="flex flex-row gap-3 items-center justify-end" :class="mode == 'overlay' ? 'pr-19' : 'pr-10'">
+				<Team :team="game.team_a" :right="true"></Team>
+				<Score v-if="has_score && mode == 'program'" :score="game.score_a" :win="team_a_won" :is_active="is_active"></Score>
 			</div>
-			<ShoutBubble class="absolute top-1/2 left-1/2 -translate-1/2" :class="mode == 'overlay' ? 'h-21 text-3xl' : 'h-13 w-14 text-xl'">
+			<ShoutBubble class="absolute top-1/2 left-1/2 -translate-1/2" :class="mode == 'overlay' ? 'h-21 text-3xl' : 'h-15 w-16 text-2xl'">
 				<span class="block font-bangers text-black -rotate-6">VS</span>
 			</ShoutBubble>
-			<div class="flex flex-row gap-3 items-center" :class="mode == 'overlay' ? 'pl-19' : 'pl-9'">
-				<Score v-if="has_score && mode == 'program'" :score="game.score_b" :win="team_b_won"></Score>
-				<Team :team="game.team_b" :is_active="is_active"></Team>
+			<div class="flex flex-row gap-3 items-center" :class="mode == 'overlay' ? 'pl-19' : 'pl-10'">
+				<Score v-if="has_score && mode == 'program'" :score="game.score_b" :win="team_b_won" :is_active="is_active"></Score>
+				<Team :team="game.team_b"></Team>
 			</div>
 		</div>
 	</div>

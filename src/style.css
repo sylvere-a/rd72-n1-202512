@@ -53,12 +53,12 @@
 	--color-obs-tab-border: #d2d2d2;
 	--color-obs-tab-hover-border: #464b59;
 
-	/* The bars of the active game flash white */
+	/* On the active game: all its bars flash white together, as they share its --flash */
 	--animate-flash: flash 2s ease-in-out infinite;
 
 	@keyframes flash {
 		50% {
-			background-color: white;
+			--flash: 100%;
 		}
 	}
 
@@ -68,6 +68,13 @@
 			color: var(--color-yellow);
 		}
 	}
+}
+
+/* How white the bars are, from 0% to 100% */
+@property --flash {
+	syntax: "<percentage>";
+	inherits: true;
+	initial-value: 0%;
 }
 
 /* A slanted bar behind the text, as long as the text. Set its colour with before:bg-… */
@@ -82,5 +89,6 @@
 		inset: 0;
 		z-index: -10;
 		transform: skewX(-12deg);
+		background-image: linear-gradient(rgb(255 255 255 / var(--flash)) 0 0);
 	}
 }
